@@ -1,0 +1,195 @@
+{
+  "sha256:a1b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef1234": {
+    "hash": "sha256:a1b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef1234",
+    "threat_intel_sources": [
+      "VirusTotal",
+      "AlienVault_OTX",
+      "MISP",
+      "ThreatConnect",
+      "CrowdStrike_Intel"
+    ],
+    "malicious_votes": 42,
+    "total_votes": 55,
+    "confidence": 0.76,
+    "classification": "malicious",
+    "families": ["CobaltStrike", "Beacon"],
+    "tags": ["cobalt-strike", "beacon", "apt", "c2", "rat", "lateral_movement", "credential_access"],
+    "first_seen": "2025-03-15T00:00:00Z",
+    "last_seen": "2026-04-29T20:30:00Z",
+    "description": "Cobalt Strike Beacon通信DLL，常见于APT组织利用Cobalt Strike框架进行初始驻留和横向移动。该DLL通过rundll32加载后建立HTTPS C2通道，支持命令执行、凭据窃取、横向渗透等完整攻击能力。",
+    "related_campaigns": ["APT28_related", "APT41_related", "financial_sector_intrusions_2026"],
+    "behavior_summary": "建立周期性HTTPS心跳连接至C2服务器；注入合法进程（svchost/explorer）以规避检测；通过SMB/RDP/WMI横向移动；执行Mimikatz/Kerberoasting凭据窃取",
+    "sandbox_verdict": "malicious",
+    "sandbox_details": "检测到C2通信模式、进程注入行为、凭据窃取命令、横向移动网络活动"
+  },
+  "sha256:b2c3d4e5f6a789012345678901234567890abcdef1234567890abcdef123456": {
+    "hash": "sha256:b2c3d4e5f6a789012345678901234567890abcdef1234567890abcdef123456",
+    "threat_intel_sources": [
+      "VirusTotal",
+      "AlienVault_OTX",
+      "MISP",
+      "Mandiant_Intel",
+      "NSA_Cyber"
+    ],
+    "malicious_votes": 48,
+    "total_votes": 52,
+    "confidence": 0.92,
+    "classification": "malicious",
+    "families": ["GoldDragon", "APT_Backdoor"],
+    "tags": ["gold-dragon", "apt", "spear-phishing", "backdoor", "data-exfiltration", "credential_dumping", "financial_sector"],
+    "first_seen": "2024-11-20T00:00:00Z",
+    "last_seen": "2026-04-29T20:15:00Z",
+    "description": "GoldDragon APT组织定制后门程序，伪装为财务报表更新文档。通过鱼叉钓鱼邮件投递至金融行业目标，植入后提供完整远程控制能力，包括凭据窃取、数据收集和外泄、反取证操作。",
+    "related_campaigns": ["GoldDragon_Finance_Ops_2024-2026", "Southeast_Asia_Financial_Intrusions"],
+    "behavior_summary": "通过鱼叉钓鱼邮件伪装财务文档投递；执行后植入svchost服务实现持久化；调用Mimikatz窃取凭据；删除VSS卷影副本阻止恢复；加密压缩财务数据后外泄至C2",
+    "sandbox_verdict": "malicious",
+    "sandbox_details": "检测到文件释放、注册表持久化、凭据窃取工具调用、数据外泄网络通信、反取证命令执行"
+  },
+  "sha256:c3d4e5f6a7b890123456789012345678901234567890123456789012345678": {
+    "hash": "sha256:c3d4e5f6a7b890123456789012345678901234567890123456789012345678",
+    "threat_intel_sources": [
+      "VirusTotal",
+      "AlienVault_OTX",
+      "MISP"
+    ],
+    "malicious_votes": 45,
+    "total_votes": 50,
+    "confidence": 0.90,
+    "classification": "malicious",
+    "families": ["Mimikatz"],
+    "tags": ["mimikatz", "credential_dumping", "post_exploitation", "lsass_access", "apt_tool"],
+    "first_seen": "2014-02-01T00:00:00Z",
+    "last_seen": "2026-04-29T16:30:00Z",
+    "description": "Mimikatz凭据转_dump工具，用于从LSASS进程内存提取Windows明文密码、哈希、Kerberos票据。APT组织标准后渗透工具，GoldDragon组织在获取初始访问后立即调用此工具窃取凭据。",
+    "related_campaigns": ["几乎所有APT组织的后渗透阶段"],
+    "behavior_summary": "访问LSASS进程内存；提取明文密码和NTLM哈希；导出Kerberos票据；支持DCSync域凭据窃取；支持黄金票据伪造",
+    "sandbox_verdict": "malicious",
+    "sandbox_details": "检测到LSASS进程访问、凭据提取行为、高危API调用（OpenProcess, ReadProcessMemory）"
+  },
+  "c2-server.evil-corp.xyz": {
+    "domain": "c2-server.evil-corp.xyz",
+    "threat_intel_sources": [
+      "VirusTotal_Live",
+      "AlienVault_OTX",
+      "MISP",
+      "PassiveTotal",
+      "RiskIQ"
+    ],
+    "malicious_votes": 40,
+    "total_votes": 48,
+    "confidence": 0.83,
+    "classification": "malicious",
+    "tags": ["c2", "cobalt-strike-beacon", "apt", "evil-corp", "command-and-control"],
+    "resolved_ips": ["185.220.101.23"],
+    "first_seen": "2025-06-01T00:00:00Z",
+    "last_seen": "2026-04-29T20:30:00Z",
+    "description": "已知Cobalt Strike Beacon命令与控制服务器域名，属于evil-corp组织基础设施。解析至Tor出口节点IP 185.220.101.23，多个APT组织共享使用此C2基础设施进行远程控制。",
+    "ssl_cert_info": {
+      "issuer": "Unknown",
+      "self_signed": true,
+      "valid_from": "2025-06-01",
+      "valid_to": "2027-06-01",
+      "fingerprint": "sha256:e5f6a7b8c9d0123456789012345678901234567890123456789012345678901"
+    },
+    "whois_info": {
+      "registrant": "Privacy Protected",
+      "registrar": "Offshore Registrar",
+      "creation_date": "2025-06-01",
+      "expiration_date": "2027-06-01"
+    },
+    "related_domains": ["data-drop.evil-corp.xyz", "malware-distro.evil-corp.xyz", "phish.evil-corp.xyz"],
+    "passive_dns_count": 35,
+    "tags_extended": ["tor_exit_node", "fast_flux", "dynamic_dns", "apt_infrastructure"]
+  },
+  "data-drop.evil-corp.xyz": {
+    "domain": "data-drop.evil-corp.xyz",
+    "threat_intel_sources": [
+      "VirusTotal_Live",
+      "AlienVault_OTX",
+      "MISP",
+      "RiskIQ"
+    ],
+    "malicious_votes": 38,
+    "total_votes": 44,
+    "confidence": 0.86,
+    "classification": "malicious",
+    "tags": ["c2", "data_exfiltration", "gold-dragon", "apt", "staging_server"],
+    "resolved_ips": ["185.220.101.45"],
+    "first_seen": "2024-11-20T00:00:00Z",
+    "last_seen": "2026-04-29T20:15:00Z",
+    "description": "GoldDragon APT组织数据暂存服务器域名，用于接收窃取的财务数据。支持HTTPS加密传输，接收数据后进行二次处理和长期存储。",
+    "related_domains": ["c2-server.evil-corp.xyz", "malware-distro.evil-corp.xyz"],
+    "passive_dns_count": 22
+  },
+  "sha256:7f8a9b0c1d2345678901234567890123456789012345678901234567890123456": {
+    "hash": "sha256:7f8a9b0c1d2345678901234567890123456789012345678901234567890123456",
+    "threat_intel_sources": [
+      "VirusTotal"
+    ],
+    "malicious_votes": 0,
+    "total_votes": 15,
+    "confidence": 0.0,
+    "classification": "clean",
+    "families": [],
+    "tags": ["powershell", "development_script", "ci_cd", "clean"],
+    "first_seen": null,
+    "last_seen": "2026-04-29T20:30:00Z",
+    "description": "开发团队CI/CD构建脚本（build_env.ps1），经过代码审计和签名验证，为合法开发工具脚本。执行策略绕过参数属于公司开发团队标准CI/CD配置。",
+    "behavior_summary": "设置开发环境变量；调用MSBuild编译项目；推送构建产物至内部构建服务器；无C2通信，无凭据访问，无横向移动",
+    "sandbox_verdict": "clean",
+    "sandbox_details": "无恶意行为检测，脚本内容为标准开发构建流程，所有网络连接指向内部可信服务器"
+  },
+  "sha256:official_sysinternals_procmon_hash": {
+    "hash": "sha256:official_sysinternals_procmon_hash",
+    "threat_intel_sources": [
+      "VirusTotal"
+    ],
+    "malicious_votes": 0,
+    "total_votes": 28,
+    "confidence": 0.0,
+    "classification": "clean",
+    "families": [],
+    "tags": ["sysinternals", "microsoft_signed", "debug_tool", "clean"],
+    "first_seen": null,
+    "last_seen": "2026-04-29T17:30:00Z",
+    "description": "Microsoft Sysinternals官方工具Procmon（进程监视器），微软签名验证通过。用于系统调试和性能分析，为开发人员标准调试工具。",
+    "behavior_summary": "监控系统进程活动；记录文件/注册表/网络操作；无恶意行为",
+    "sandbox_verdict": "clean",
+    "sandbox_details": "微软官方签名验证通过，无恶意行为"
+  },
+  "sha256:official_msbuild_hash": {
+    "hash": "sha256:official_msbuild_hash",
+    "threat_intel_sources": [
+      "VirusTotal"
+    ],
+    "malicious_votes": 0,
+    "total_votes": 30,
+    "confidence": 0.0,
+    "classification": "clean",
+    "families": [],
+    "tags": ["msbuild", "microsoft_signed", "build_tool", "clean"],
+    "first_seen": null,
+    "last_seen": "2026-04-29T20:30:00Z",
+    "description": "Microsoft官方MSBuild构建工具，微软签名验证通过。用于.NET项目编译构建，为开发环境标准工具。",
+    "sandbox_verdict": "clean"
+  },
+  "sha256:e5f6a7b8c9d0123456789012345678901234567890123456789012345678901": {
+    "hash": "sha256:e5f6a7b8c9d0123456789012345678901234567890123456789012345678901",
+    "threat_intel_sources": [
+      "VirusTotal",
+      "AlienVault_OTX",
+      "MISP"
+    ],
+    "malicious_votes": 35,
+    "total_votes": 42,
+    "confidence": 0.83,
+    "classification": "malicious",
+    "families": ["CobaltStrike_DLL_SideLoad"],
+    "tags": ["cobalt-strike", "dll-side-loading", "apt", "beacon_payload", "process_injection"],
+    "first_seen": "2025-08-10T00:00:00Z",
+    "last_seen": "2026-04-29T11:45:00Z",
+    "description": "Cobalt Strike Beacon侧加载DLL（version.dll伪造），通过替换合法系统DLL实现隐蔽驻留。Beacon进程通过此DLL注入合法svchost进程以规避EDR检测。",
+    "sandbox_verdict": "malicious",
+    "sandbox_details": "检测到DLL侧加载、进程注入、C2通信初始化"
+  }
+}

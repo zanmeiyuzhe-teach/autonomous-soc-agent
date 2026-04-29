@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}攻击链可视化 - SOC Agent{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>攻击链可视化: {{ alert_id }}</h1>
+</div>
+<div class="action-buttons">
+    <button class="btn btn-primary" onclick="runChain('{{ alert_id }}')">运行攻击链推理</button>
+</div>
+<div id="chain-result" class="detail-card" style="display:none">
+    <div class="detail-section">
+        <h2>攻击链流程图</h2>
+        <div class="mermaid" id="chain-diagram">
+            graph TD
+                A[开始] --> B[分析]
+        </div>
+    </div>
+    <div class="detail-section">
+        <h2>攻击叙事</h2>
+        <div id="narrative-text"></div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+mermaid.initialize({startOnLoad:true, theme:'dark'});
+function runChain(alertId) {
+    fetch('/api/v1/analysis/' + alertId + '/attack-chain', {method: 'POST'})
+    .then(r => r.json())
+    .then(data => {
+        document.getElementById('chain-result').style.display = 'block';
+        if (data.narrative_text) {
+            document.getElementById('narrative-text').innerHTML = '<p>' + data.narrative_text + '</p>';
+        }
+        document.getElementById('narrative-text').innerHTML += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+    });
+}
+</script>
+{% endblock %}

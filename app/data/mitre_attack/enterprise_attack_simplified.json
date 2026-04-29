@@ -1,0 +1,1311 @@
+[
+  {
+    "id": "T1595.001",
+    "name": "Active Scanning: Scanning IP Blocks",
+    "tactic": "reconnaissance",
+    "description": "攻击者通过扫描IP块发现目标",
+    "detection": "监控大规模端口扫描",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1595/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1595",
+    "name": "Active Scanning",
+    "tactic": "reconnaissance",
+    "description": "攻击者主动扫描目标",
+    "detection": "监控异常扫描行为",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [
+      "T1595.001"
+    ],
+    "url": "https://attack.mitre.org/techniques/T1595",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1592.001",
+    "name": "Search Victim-Owned Websites: Social Media",
+    "tactic": "reconnaissance",
+    "description": "攻击者搜索目标社交媒体信息",
+    "detection": "无法直接检测",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1592/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1589",
+    "name": "Gather Victim Identity Information",
+    "tactic": "reconnaissance",
+    "description": "攻击者收集目标身份信息",
+    "detection": "无法直接检测",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1589",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1598",
+    "name": "Phishing for Information",
+    "tactic": "reconnaissance",
+    "description": "攻击者通过钓鱼收集信息",
+    "detection": "监控可疑邮件查询",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1598",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1583.001",
+    "name": "Acquire Infrastructure: Domains",
+    "tactic": "resource-development",
+    "description": "攻击者获取域名用于C2",
+    "detection": "监控相似域名注册",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1583/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1587.001",
+    "name": "Develop Capabilities: Malware",
+    "tactic": "resource-development",
+    "description": "攻击者开发恶意软件",
+    "detection": "无法直接检测",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1587/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1588.002",
+    "name": "Obtain Capabilities: Tool",
+    "tactic": "resource-development",
+    "description": "攻击者获取攻击工具",
+    "detection": "关注工具下载行为",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1588/002",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1566.001",
+    "name": "Spearphishing Attachment",
+    "tactic": "initial-access",
+    "description": "攻击者通过恶意附件的鱼叉钓鱼邮件入侵",
+    "detection": "监控邮件附件恶意宏和可执行文件；部署邮件沙箱",
+    "platforms": [
+      "Windows",
+      "Ma"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1566/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1566.002",
+    "name": "Spearphishing Link",
+    "tactic": "initial-access",
+    "description": "攻击者通过恶意链接的鱼叉钓鱼邮件入侵",
+    "detection": "监控可疑链接；URL过滤",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1566/002",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1566",
+    "name": "Phishing",
+    "tactic": "initial-access",
+    "description": "攻击者使用钓鱼获取初始访问",
+    "detection": "邮件安全过滤",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [
+      "T1566.001",
+      "T1566.002"
+    ],
+    "url": "https://attack.mitre.org/techniques/T1566",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1189",
+    "name": "Drive-by Compromise",
+    "tactic": "initial-access",
+    "description": "攻击者通过恶意网站入侵",
+    "detection": "监控浏览器异常行为",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1189",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1190",
+    "name": "Exploit Public-Facing Application",
+    "tactic": "initial-access",
+    "description": "攻击者利用公开应用漏洞入侵",
+    "detection": "WAF日志分析",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1190",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1078.001",
+    "name": "Valid Accounts: Default Accounts",
+    "tactic": "initial-access",
+    "description": "攻击者利用默认账户入侵",
+    "detection": "监控默认账户异常登录",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1078/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1195.002",
+    "name": "Supply Chain Compromise: Software",
+    "tactic": "initial-access",
+    "description": "攻击者通过软件供应链入侵",
+    "detection": "监控更新异常来源",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1195/002",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1059",
+    "name": "Command and Scripting Interpreter",
+    "tactic": "execution",
+    "description": "攻击者利用命令脚本解释器执行恶意代码",
+    "detection": "监控命令行异常行为；启用PS脚本块日志",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [
+      "T1059.001",
+      "T1059.002",
+      "T1059.003",
+      "T1059.005",
+      "T1059.006"
+    ],
+    "url": "https://attack.mitre.org/techniques/T1059",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1059.001",
+    "name": "PowerShell",
+    "tactic": "execution",
+    "description": "攻击者利用PowerShell执行恶意命令，包括编码命令规避检测",
+    "detection": "启用PS脚本块日志(4104)；监控-enc参数",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1059/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1059.002",
+    "name": "JavaScript",
+    "tactic": "execution",
+    "description": "攻击者利用JavaScript执行恶意代码",
+    "detection": "监控异常JS执行",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1059/002",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1059.003",
+    "name": "Python",
+    "tactic": "execution",
+    "description": "攻击者利用Python脚本执行恶意操作",
+    "detection": "监控异常Python执行",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1059/003",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1059.005",
+    "name": "Visual Basic",
+    "tactic": "execution",
+    "description": "攻击者利用VBScript/VBA宏执行恶意代码",
+    "detection": "监控Office宏执行",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1059/005",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1059.006",
+    "name": "Bash",
+    "tactic": "execution",
+    "description": "攻击者利用Bash shell执行恶意命令",
+    "detection": "监控Linux异常Bash执行",
+    "platforms": [
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1059/006",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1204.002",
+    "name": "Malicious File Execution",
+    "tactic": "execution",
+    "description": "攻击者诱骗用户执行恶意文件(如宏文档)",
+    "detection": "监控Office宏执行行为",
+    "platforms": [
+      "Windows",
+      "Ma"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1204/002",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1204.001",
+    "name": "Malicious Link Execution",
+    "tactic": "execution",
+    "description": "攻击者诱骗用户点击恶意链接",
+    "detection": "监控可疑链接点击",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1204/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1569",
+    "name": "System Services",
+    "tactic": "execution",
+    "description": "攻击者利用系统服务执行恶意代码",
+    "detection": "监控异常服务创建",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1569",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1047",
+    "name": "WMI",
+    "tactic": "execution",
+    "description": "攻击者利用WMI远程执行命令",
+    "detection": "监控WMI远程连接",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1047",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1547",
+    "name": "Boot or Logon Autostart Execution",
+    "tactic": "persistence",
+    "description": "攻击者配置系统启动时自动执行恶意代码",
+    "detection": "监控注册表Run键修改",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [
+      "T1547.001"
+    ],
+    "url": "https://attack.mitre.org/techniques/T1547",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1547.001",
+    "name": "Registry Run Keys",
+    "tactic": "persistence",
+    "description": "攻击者通过注册表Run键实现持久化",
+    "detection": "监控HKLM/HKCU Run键修改",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1547/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1053",
+    "name": "Scheduled Task/Job",
+    "tactic": "persistence",
+    "description": "攻击者利用计划任务持久化和定时执行",
+    "detection": "监控schtasks异常使用",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [
+      "T1053.005"
+    ],
+    "url": "https://attack.mitre.org/techniques/T1053",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1053.005",
+    "name": "Scheduled Task",
+    "tactic": "persistence",
+    "description": "攻击者利用Windows计划任务持久化",
+    "detection": "监控计划任务异常创建",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1053/005",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1546.003",
+    "name": "WMI Event Subscription",
+    "tactic": "persistence",
+    "description": "攻击者利用WMI事件订阅持久化",
+    "detection": "监控WMI事件订阅异常创建",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1546/003",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1543.003",
+    "name": "Windows Service",
+    "tactic": "persistence",
+    "description": "攻击者创建/修改Windows服务持久化",
+    "detection": "监控异常服务创建",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1543/003",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1136.001",
+    "name": "Create Account: Local Account",
+    "tactic": "persistence",
+    "description": "攻击者创建本地账户持久化",
+    "detection": "监控异常本地账户创建",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1136/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1098",
+    "name": "Account Manipulation",
+    "tactic": "persistence",
+    "description": "攻击者修改账户属性持久化",
+    "detection": "监控账户属性异常修改",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1098",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1548",
+    "name": "Abuse Elevation Control Mechanism",
+    "tactic": "privilege-escalation",
+    "description": "攻击者利用权限提升机制获取更高权限",
+    "detection": "监控UAC绕过和令牌操纵",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [
+      "T1548.002"
+    ],
+    "url": "https://attack.mitre.org/techniques/T1548",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1548.002",
+    "name": "Bypass User Account Control",
+    "tactic": "privilege-escalation",
+    "description": "攻击者绕过UAC获取管理员权限",
+    "detection": "监控UAC绕过注册表修改",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1548/002",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1068",
+    "name": "Exploitation for Privilege Escalation",
+    "tactic": "privilege-escalation",
+    "description": "攻击者利用漏洞权限提升",
+    "detection": "监控特权提升漏洞利用",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1068",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1078",
+    "name": "Valid Accounts",
+    "tactic": "privilege-escalation",
+    "description": "攻击者利用窃取凭据权限提升",
+    "detection": "监控异常账户登录",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Cloud"
+    ],
+    "sub_techniques": [
+      "T1078.001",
+      "T1078.002"
+    ],
+    "url": "https://attack.mitre.org/techniques/T1078",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1078.002",
+    "name": "Valid Accounts: Domain Accounts",
+    "tactic": "privilege-escalation",
+    "description": "攻击者利用域账户凭据权限提升",
+    "detection": "监控域账户异常认证",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1078/002",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1055",
+    "name": "Process Injection",
+    "tactic": "defense-evasion",
+    "description": "攻击者将恶意代码注入合法进程规避检测",
+    "detection": "监控VirtualAllocEx/CreateRemoteThread/WriteProcessMemory",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [
+      "T1055.001",
+      "T1055.003"
+    ],
+    "url": "https://attack.mitre.org/techniques/T1055",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1055.001",
+    "name": "DLL Injection",
+    "tactic": "defense-evasion",
+    "description": "攻击者通过DLL注入加载恶意代码到合法进程",
+    "detection": "监控LoadLibrary异常调用",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1055/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1055.003",
+    "name": "Thread Execution Hijacking",
+    "tactic": "defense-evasion",
+    "description": "攻击者劫持线程执行恶意代码",
+    "detection": "监控SetThreadContext异常调用",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1055/003",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1070.004",
+    "name": "File Deletion",
+    "tactic": "defense-evasion",
+    "description": "攻击者删除恶意文件规避检测",
+    "detection": "监控异常文件删除",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1070/004",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1070.001",
+    "name": "Clear Windows Event Logs",
+    "tactic": "defense-evasion",
+    "description": "攻击者清除事件日志规避检测",
+    "detection": "监控wevtutil cl命令",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1070/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1562.001",
+    "name": "Disable Security Tools",
+    "tactic": "defense-evasion",
+    "description": "攻击者禁用安全工具规避检测",
+    "detection": "监控安全工具进程异常终止",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1562/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1027",
+    "name": "Obfuscated Files or Information",
+    "tactic": "defense-evasion",
+    "description": "攻击者混淆恶意代码规避检测",
+    "detection": "监控编码混淆脚本执行",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1027",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1574.002",
+    "name": "DLL Side-Loading",
+    "tactic": "defense-evasion",
+    "description": "攻击者通过DLL侧载执行恶意代码",
+    "detection": "监控异常DLL加载路径",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1574/002",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1003",
+    "name": "OS Credential Dumping",
+    "tactic": "credential-access",
+    "description": "攻击者从系统提取凭据用于横向移动",
+    "detection": "监控Mimikatz和LSASS访问",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [
+      "T1003.001",
+      "T1003.002",
+      "T1003.003",
+      "T1003.004"
+    ],
+    "url": "https://attack.mitre.org/techniques/T1003",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1003.001",
+    "name": "LSASS Memory",
+    "tactic": "credential-access",
+    "description": "攻击者从LSASS内存提取凭据(如Mimikatz)",
+    "detection": "监控LSASS异常访问；启用Credential Guard",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1003/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1003.002",
+    "name": "Security Account Manager",
+    "tactic": "credential-access",
+    "description": "攻击者从SAM数据库提取哈希",
+    "detection": "监控SAM文件异常访问",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1003/002",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1003.003",
+    "name": "NTDS",
+    "tactic": "credential-access",
+    "description": "攻击者从NTDS.dit提取域凭据",
+    "detection": "监控ntdsutil异常使用",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1003/003",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1003.004",
+    "name": "LSA Secrets",
+    "tactic": "credential-access",
+    "description": "攻击者从LSA Secrets提取凭据",
+    "detection": "监控LSA Secrets注册表异常访问",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1003/004",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1110",
+    "name": "Brute Force",
+    "tactic": "credential-access",
+    "description": "攻击者通过暴力破解获取凭据",
+    "detection": "监控异常登录失败模式",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Cloud"
+    ],
+    "sub_techniques": [
+      "T1110.001",
+      "T1110.003"
+    ],
+    "url": "https://attack.mitre.org/techniques/T1110",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1110.001",
+    "name": "Password Guessing",
+    "tactic": "credential-access",
+    "description": "攻击者猜测密码获取凭据",
+    "detection": "监控登录失败次数异常",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Cloud"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1110/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1110.003",
+    "name": "Password Cracking",
+    "tactic": "credential-access",
+    "description": "攻击者离线破解密码",
+    "detection": "监控密码破解工具执行",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1110/003",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1558.001",
+    "name": "Kerberoasting",
+    "tactic": "credential-access",
+    "description": "攻击者通过Kerberoasting获取服务账户凭据",
+    "detection": "监控异常TGS请求",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1558/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1552.001",
+    "name": "Credentials in Files",
+    "tactic": "credential-access",
+    "description": "攻击者从文件搜索凭据",
+    "detection": "监控异常文件搜索",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1552/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1087",
+    "name": "Account Discovery",
+    "tactic": "discovery",
+    "description": "攻击者枚举账户信息",
+    "detection": "监控net user等枚举命令",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [
+      "T1087.001",
+      "T1087.002"
+    ],
+    "url": "https://attack.mitre.org/techniques/T1087",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1087.001",
+    "name": "Local Account Discovery",
+    "tactic": "discovery",
+    "description": "攻击者枚举本地账户",
+    "detection": "监控本地账户枚举命令",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1087/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1087.002",
+    "name": "Domain Account Discovery",
+    "tactic": "discovery",
+    "description": "攻击者枚举域账户",
+    "detection": "监控域账户枚举命令",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1087/002",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1082",
+    "name": "System Information Discovery",
+    "tactic": "discovery",
+    "description": "攻击者收集系统信息",
+    "detection": "监控systeminfo命令",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1082",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1046",
+    "name": "Network Service Discovery",
+    "tactic": "discovery",
+    "description": "攻击者扫描网络服务",
+    "detection": "监控异常端口扫描",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1046",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1018",
+    "name": "Remote System Discovery",
+    "tactic": "discovery",
+    "description": "攻击者发现远程系统",
+    "detection": "监控net view/ping扫描",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1018",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1083",
+    "name": "File and Directory Discovery",
+    "tactic": "discovery",
+    "description": "攻击者搜索文件目录",
+    "detection": "监控异常文件搜索",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1083",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1482",
+    "name": "Domain Trust Discovery",
+    "tactic": "discovery",
+    "description": "攻击者发现域信任关系",
+    "detection": "监控nltest命令",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1482",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1021",
+    "name": "Remote Services",
+    "tactic": "lateral-movement",
+    "description": "攻击者利用远程服务横向移动",
+    "detection": "监控异常RDP/SSH/SMB连接",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [
+      "T1021.001",
+      "T1021.002",
+      "T1021.006"
+    ],
+    "url": "https://attack.mitre.org/techniques/T1021",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1021.001",
+    "name": "Remote Services: SSH",
+    "tactic": "lateral-movement",
+    "description": "攻击者利用SSH横向移动",
+    "detection": "监控异常SSH连接",
+    "platforms": [
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1021/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1021.002",
+    "name": "Remote Services: SMB Pass-the-Hash",
+    "tactic": "lateral-movement",
+    "description": "攻击者利用SMB+PtH横向移动",
+    "detection": "监控445端口异常连接；检测PsExec",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1021/002",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1021.006",
+    "name": "Remote Services: RDP",
+    "tactic": "lateral-movement",
+    "description": "攻击者利用RDP横向移动",
+    "detection": "监控异常RDP连接",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1021/006",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1570",
+    "name": "Lateral Tool Transfer",
+    "tactic": "lateral-movement",
+    "description": "攻击者将工具转移到远程系统",
+    "detection": "监控异常文件共享",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1570",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1210",
+    "name": "Exploitation of Remote Services",
+    "tactic": "lateral-movement",
+    "description": "攻击者利用远程服务漏洞横向移动",
+    "detection": "监控远程漏洞利用",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1210",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1074",
+    "name": "Data Staged",
+    "tactic": "collection",
+    "description": "攻击者暂存数据以便外传",
+    "detection": "监控异常临时文件创建",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1074",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1005",
+    "name": "Data from Local System",
+    "tactic": "collection",
+    "description": "攻击者从本地收集数据",
+    "detection": "监控异常文件拷贝",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1005",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1039",
+    "name": "Data from Network Shared Drive",
+    "tactic": "collection",
+    "description": "攻击者从网络共享收集数据",
+    "detection": "监控异常共享访问",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1039",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1113",
+    "name": "Screen Capture",
+    "tactic": "collection",
+    "description": "攻击者截取屏幕收集信息",
+    "detection": "监控截屏工具执行",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1113",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1056.001",
+    "name": "Keylogging",
+    "tactic": "collection",
+    "description": "攻击者通过键盘记录收集输入",
+    "detection": "监控键盘记录API异常调用",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1056/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1560",
+    "name": "Archive Collected Data",
+    "tactic": "collection",
+    "description": "攻击者压缩归档数据",
+    "detection": "监控异常数据压缩",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1560",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1071",
+    "name": "Application Layer Protocol",
+    "tactic": "command-and-control",
+    "description": "攻击者利用应用层协议C2通信",
+    "detection": "监控异常协议使用",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [
+      "T1071.001",
+      "T1071.004"
+    ],
+    "url": "https://attack.mitre.org/techniques/T1071",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1071.001",
+    "name": "Web Protocols",
+    "tactic": "command-and-control",
+    "description": "攻击者利用HTTP/HTTPS C2通信",
+    "detection": "监控异常HTTPS流量",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1071/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1071.004",
+    "name": "DNS",
+    "tactic": "command-and-control",
+    "description": "攻击者利用DNS C2通信",
+    "detection": "监控异常DNS查询模式",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1071/004",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1573",
+    "name": "Encrypted Channel",
+    "tactic": "command-and-control",
+    "description": "攻击者使用加密通道C2通信",
+    "detection": "监控异常加密流量",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [
+      "T1573.001"
+    ],
+    "url": "https://attack.mitre.org/techniques/T1573",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1573.001",
+    "name": "Symmetric Cryptography",
+    "tactic": "command-and-control",
+    "description": "攻击者使用对称加密C2通信",
+    "detection": "关注加密流量异常模式",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1573/001",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1105",
+    "name": "Ingress Tool Transfer",
+    "tactic": "command-and-control",
+    "description": "攻击者通过C2传输工具",
+    "detection": "监控异常文件下载",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1105",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1048",
+    "name": "Exfiltration Over Alternative Protocol",
+    "tactic": "exfiltration",
+    "description": "攻击者使用非标准协议外传数据",
+    "detection": "监控异常协议和大量数据传输",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1048",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1041",
+    "name": "Exfiltration Over C2 Channel",
+    "tactic": "exfiltration",
+    "description": "攻击者通过C2通道外传数据",
+    "detection": "监控C2通道数据量异常增长",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1041",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1567.002",
+    "name": "Exfiltration to Cloud Storage",
+    "tactic": "exfiltration",
+    "description": "攻击者上传数据到云存储外传",
+    "detection": "监控异常云存储上传",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1567/002",
+    "is_subtechnique": true
+  },
+  {
+    "id": "T1486",
+    "name": "Data Encrypted for Impact",
+    "tactic": "impact",
+    "description": "攻击者加密数据造成破坏(勒索软件)",
+    "detection": "监控异常文件加密行为",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1486",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1489",
+    "name": "Disk Wipe",
+    "tactic": "impact",
+    "description": "攻击者擦除磁盘数据",
+    "detection": "监控磁盘擦除命令",
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1489",
+    "is_subtechnique": false
+  },
+  {
+    "id": "T1490",
+    "name": "Inhibit System Recovery",
+    "tactic": "impact",
+    "description": "攻击者禁用系统恢复阻止数据恢复",
+    "detection": "监控vssadmin delete shadows命令",
+    "platforms": [
+      "Windows"
+    ],
+    "sub_techniques": [],
+    "url": "https://attack.mitre.org/techniques/T1490",
+    "is_subtechnique": false
+  }
+]

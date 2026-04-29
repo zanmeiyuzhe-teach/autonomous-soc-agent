@@ -1,0 +1,632 @@
+{
+  "T1566.001": {
+    "id": "T1566.001",
+    "name": "Phishing: Spearphishing Attachment",
+    "tactic": "Initial Access",
+    "typical_prerequisites": [],
+    "typical_next_stages": ["T1059.001", "T1204.002", "T1059.005"],
+    "common_groups": ["G0016", "G0050", "G0032"],
+    "description": "攻击者通过发送带有恶意附件的钓鱼邮件来获取初始访问权限。常见附件类型包括带有宏的Office文档、PDF漏洞利用文件和可执行文件。APT28和APT29广泛使用此技术进行初始渗透。"
+  },
+  "T1566.002": {
+    "id": "T1566.002",
+    "name": "Phishing: Spearphishing Link",
+    "tactic": "Initial Access",
+    "typical_prerequisites": [],
+    "typical_next_stages": ["T1189", "T1204.001", "T1071.001"],
+    "common_groups": ["G0050", "G0016", "G0046"],
+    "description": "攻击者通过发送包含恶意链接的钓鱼邮件，诱导用户点击并访问恶意网站，从而获取初始访问权限。链接通常指向水坑网站或恶意下载页面。"
+  },
+  "T1189": {
+    "id": "T1189",
+    "name": "Drive-by Compromise",
+    "tactic": "Initial Access",
+    "typical_prerequisites": [],
+    "typical_next_stages": ["T1059.001", "T1059.005", "T1204.001"],
+    "common_groups": ["G0016", "G0050"],
+    "description": "攻击者通过水坑攻击（攻击经常被目标访问的网站）来获取初始访问权限。当目标访问被入侵的网站时，攻击者的恶意代码会自动在目标系统上执行。"
+  },
+  "T1190": {
+    "id": "T1190",
+    "name": "Exploit Public-Facing Application",
+    "tactic": "Initial Access",
+    "typical_prerequisites": [],
+    "typical_next_stages": ["T1059.001", "T1059.003", "T1195.002"],
+    "common_groups": ["G0001", "G0007", "G0045"],
+    "description": "攻击者利用面向公众的应用程序中的漏洞来获取初始访问权限。常见的目标包括Web服务器、数据库服务和VPN网关。APT41和APT29经常利用此类漏洞。"
+  },
+  "T1078.001": {
+    "id": "T1078.001",
+    "name": "Valid Accounts: Default Accounts",
+    "tactic": "Initial Access",
+    "typical_prerequisites": [],
+    "typical_next_stages": ["T1059.001", "T1021.001", "T1087"],
+    "common_groups": ["G0001", "G0045"],
+    "description": "攻击者利用默认账户凭据获取系统初始访问权限。许多系统和设备存在默认管理员账户，若未更改默认密码则极易被利用。"
+  },
+  "T1059.001": {
+    "id": "T1059.001",
+    "name": "Command and Scripting Interpreter: PowerShell",
+    "tactic": "Execution",
+    "typical_prerequisites": ["T1053", "T1547.001", "T1569", "T1566.001"],
+    "typical_next_stages": ["T1003.001", "T1055", "T1546.003", "T1087.002", "T1059.003"],
+    "common_groups": ["G0016", "G0007", "G0050"],
+    "description": "攻击者使用PowerShell执行恶意命令和脚本。PowerShell提供强大的系统管理能力，常被APT组织用于下载和执行恶意代码、凭据窃取和系统发现。APT28和APT29均大量使用此技术。"
+  },
+  "T1059.003": {
+    "id": "T1059.003",
+    "name": "Command and Scripting Interpreter: Windows Command Shell",
+    "tactic": "Execution",
+    "typical_prerequisites": ["T1566.001", "T1190", "T1547.001"],
+    "typical_next_stages": ["T1059.001", "T1003.001", "T1087", "T1055"],
+    "common_groups": ["G0007", "G0016", "G0001"],
+    "description": "攻击者使用Windows命令行（cmd.exe）执行恶意命令。虽然功能不如PowerShell强大，但因其普遍存在和检测规避特性仍被广泛使用。APT29经常将cmd与PowerShell配合使用。"
+  },
+  "T1059.005": {
+    "id": "T1059.005",
+    "name": "Command and Scripting Interpreter: Visual Basic",
+    "tactic": "Execution",
+    "typical_prerequisites": ["T1566.001", "T1204.002"],
+    "typical_next_stages": ["T1059.001", "T1547.001", "T1055"],
+    "common_groups": ["G0050", "G0016"],
+    "description": "攻击者使用VBScript执行恶意代码。VBA宏常嵌入Office文档中，通过钓鱼邮件投递，在用户启用宏后执行恶意payload。APT28大量使用此技术。"
+  },
+  "T1204.002": {
+    "id": "T1204.002",
+    "name": "User Execution: Malicious File",
+    "tactic": "Execution",
+    "typical_prerequisites": ["T1566.001", "T1566.002"],
+    "typical_next_stages": ["T1059.001", "T1059.005", "T1547.001"],
+    "common_groups": ["G0016", "G0050", "G0032"],
+    "description": "攻击者依赖用户执行恶意文件来达成代码执行。恶意文件可通过钓鱼邮件附件或恶意下载获得，需要用户交互（如打开文档、启用宏或执行程序）才能触发。"
+  },
+  "T1204.001": {
+    "id": "T1204.001",
+    "name": "User Execution: Malicious Link",
+    "tactic": "Execution",
+    "typical_prerequisites": ["T1566.002", "T1189"],
+    "typical_next_stages": ["T1059.001", "T1189", "T1071.001"],
+    "common_groups": ["G0050", "G0016"],
+    "description": "攻击者依赖用户点击恶意链接来达成代码执行。链接可能指向恶意网页、恶意下载或恶意JavaScript代码。"
+  },
+  "T1569": {
+    "id": "T1569",
+    "name": "System Services",
+    "tactic": "Execution",
+    "typical_prerequisites": ["T1543.003", "T1547.001"],
+    "typical_next_stages": ["T1059.001", "T1059.003", "T1003.001"],
+    "common_groups": ["G0001", "G0016"],
+    "description": "攻击者利用系统服务执行恶意代码。可创建新服务或修改现有服务来执行payload，也可利用服务配置漏洞。APT33和APT41使用此技术进行持久化和执行。"
+  },
+  "T1053.005": {
+    "id": "T1053.005",
+    "name": "Scheduled Task/Job: Scheduled Task",
+    "tactic": "Persistence",
+    "typical_prerequisites": ["T1059.001"],
+    "typical_next_stages": ["T1059.001", "T1059.003", "T1003.001", "T1087"],
+    "common_groups": ["G0016", "G0007", "G0046"],
+    "description": "攻击者使用Windows计划任务（schtasks）在系统上持久化恶意代码执行。可设定定时或特定事件触发恶意程序运行。APT28和APT29广泛使用此技术建立持久化。"
+  },
+  "T1053": {
+    "id": "T1053",
+    "name": "Scheduled Task/Job",
+    "tactic": "Persistence",
+    "typical_prerequisites": ["T1059.001"],
+    "typical_next_stages": ["T1059.001", "T1059.003", "T1003.001"],
+    "common_groups": ["G0016", "G0007", "G0046"],
+    "description": "攻击者利用计划任务机制在系统上实现持久化和定时执行恶意代码。包括Windows计划任务、Linux cron作业和at命令等多种变体。"
+  },
+  "T1547.001": {
+    "id": "T1547.001",
+    "name": "Boot or Logon Autostart Execution: Registry Run Keys",
+    "tactic": "Persistence",
+    "typical_prerequisites": ["T1059.001"],
+    "typical_next_stages": ["T1059.001", "T1059.003", "T1003.001"],
+    "common_groups": ["G0016", "G0007", "G0050"],
+    "description": "攻击者在Windows注册表自启动键中添加条目以实现持久化。常见的注册表位置包括Run、RunOnce和RunServices键。系统启动或用户登录时会自动执行注册表中指定的程序。APT28和APT29均使用此技术。"
+  },
+  "T1546.003": {
+    "id": "T1546.003",
+    "name": "Event Triggered Execution: Windows Management Instrumentation Event Subscription",
+    "tactic": "Persistence",
+    "typical_prerequisites": ["T1059.001", "T1055"],
+    "typical_next_stages": ["T1059.001", "T1003.001", "T1055"],
+    "common_groups": ["G0016", "G0007"],
+    "description": "攻击者利用WMI事件订阅建立持久化机制。通过注册WMI事件过滤器来监听特定系统事件（如进程创建），并在事件触发时执行指定的恶意消费者操作。此技术隐蔽性极高。"
+  },
+  "T1543.003": {
+    "id": "T1543.003",
+    "name": "Create or Modify System Process: Windows Service",
+    "tactic": "Persistence",
+    "typical_prerequisites": ["T1059.001", "T1055"],
+    "typical_next_stages": ["T1569", "T1059.001", "T1003.001"],
+    "common_groups": ["G0001", "G0007", "G0045"],
+    "description": "攻击者创建或修改Windows服务以实现持久化。新服务在系统启动时自动运行恶意代码，修改现有服务可劫持合法进程执行恶意payload。APT41使用此技术建立长期驻留。"
+  },
+  "T1136.001": {
+    "id": "T1136.001",
+    "name": "Create Account: Local Account",
+    "tactic": "Persistence",
+    "typical_prerequisites": ["T1059.001", "T1078.002"],
+    "typical_next_stages": ["T1078.002", "T1021.001", "T1078"],
+    "common_groups": ["G0001", "G0045"],
+    "description": "攻击者在目标系统上创建本地账户以建立持久化访问。新创建的账户可用于后续登录和执行操作，即使原始入侵途径被阻断。APT33和APT41使用此技术。"
+  },
+  "T1195.002": {
+    "id": "T1195.002",
+    "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+    "tactic": "Initial Access",
+    "typical_prerequisites": [],
+    "typical_next_stages": ["T1059.001", "T1547.001", "T1003.001", "T1055"],
+    "common_groups": ["G0045", "G0016"],
+    "description": "攻击者通过在软件供应链中植入恶意代码来获取初始访问权限。被入侵的软件在目标安装使用后即执行攻击者的恶意功能。SolarWinds事件是此技术的典型案例。"
+  },
+  "T1055": {
+    "id": "T1055",
+    "name": "Process Injection",
+    "tactic": "Defense Evasion",
+    "typical_prerequisites": ["T1059.001"],
+    "typical_next_stages": ["T1003.001", "T1547.001", "T1055.001"],
+    "common_groups": ["G0016", "G0007", "G0050"],
+    "description": "攻击者将恶意代码注入到合法进程中运行，以规避检测和分析。常见注入方式包括DLL注入、进程空心化和APC注入。注入后的恶意代码以合法进程身份执行，难以被安全软件识别。"
+  },
+  "T1055.001": {
+    "id": "T1055.001",
+    "name": "Process Injection: DLL Injection",
+    "tactic": "Defense Evasion",
+    "typical_prerequisites": ["T1059.001", "T1055"],
+    "typical_next_stages": ["T1003.001", "T1055", "T1547.001"],
+    "common_groups": ["G0016", "G0007"],
+    "description": "攻击者通过DLL注入将恶意动态链接库加载到合法进程的内存空间中执行。此技术允许恶意代码以合法进程的身份运行，规避基于进程的检测机制。APT28使用DLL注入来隐蔽其恶意活动。"
+  },
+  "T1070.004": {
+    "id": "T1070.004",
+    "name": "Indicator Removal: File Deletion",
+    "tactic": "Defense Evasion",
+    "typical_prerequisites": ["T1059.001", "T1059.003"],
+    "typical_next_stages": ["T1048", "T1074"],
+    "common_groups": ["G0016", "G0007", "G0001"],
+    "description": "攻击者删除恶意活动留下的文件以消除入侵痕迹。包括删除工具、日志、下载的payload和其他恶意文件。APT28和APT29在操作完成后会清理痕迹。"
+  },
+  "T1070.001": {
+    "id": "T1070.001",
+    "name": "Indicator Removal on Host: Clear Windows Event Logs",
+    "tactic": "Defense Evasion",
+    "typical_prerequisites": ["T1059.001", "T1055"],
+    "typical_next_stages": ["T1048"],
+    "common_groups": ["G0016", "G0007"],
+    "description": "攻击者清除Windows事件日志以消除入侵证据。删除安全日志、系统日志和应用日志可阻碍安全团队的调查和取证分析。APT28在攻击完成后经常清除事件日志。"
+  },
+  "T1562.001": {
+    "id": "T1562.001",
+    "name": "Impair Defenses: Disable or Modify Tools",
+    "tactic": "Defense Evasion",
+    "typical_prerequisites": ["T1059.001", "T1055"],
+    "typical_next_stages": ["T1003.001", "T1059.001", "T1021.001"],
+    "common_groups": ["G0016", "G0007", "G0046"],
+    "description": "攻击者禁用或修改安全工具以规避检测。包括禁用防病毒软件、关闭防火墙、修改安全策略和删除安全工具组件。APT28经常禁用Windows Defender和其他安全工具。"
+  },
+  "T1027": {
+    "id": "T1027",
+    "name": "Obfuscated Files or Information",
+    "tactic": "Defense Evasion",
+    "typical_prerequisites": ["T1566.001", "T1105"],
+    "typical_next_stages": ["T1059.001", "T1055", "T1547.001"],
+    "common_groups": ["G0016", "G0007", "G0050"],
+    "description": "攻击者混淆恶意文件和信息以规避检测。常见混淆方法包括编码、加密、压缩和加壳。混淆使得安全工具难以分析和识别恶意内容。APT29使用多种混淆技术保护其工具。"
+  },
+  "T1548": {
+    "id": "T1548",
+    "name": "Abuse Elevation Control Mechanism",
+    "tactic": "Privilege Escalation",
+    "typical_prerequisites": ["T1059.001", "T1078"],
+    "typical_next_stages": ["T1003.001", "T1055", "T1547.001"],
+    "common_groups": ["G0016", "G0007", "G0045"],
+    "description": "攻击者利用提权控制机制获取更高权限。包括利用sudo配置错误、Windows UAC绕过和令牌操纵等。提权后攻击者可执行更广泛的恶意操作。"
+  },
+  "T1548.002": {
+    "id": "T1548.002",
+    "name": "Abuse Elevation Control Mechanism: Bypass User Account Control",
+    "tactic": "Privilege Escalation",
+    "typical_prerequisites": ["T1059.001", "T1078"],
+    "typical_next_stages": ["T1003.001", "T1055", "T1059.001"],
+    "common_groups": ["G0016", "G0007"],
+    "description": "攻击者绕过Windows用户账户控制（UAC）机制获取提升权限执行。通过利用UAC配置弱点或特定自动提权机制，攻击者可在不触发UAC提示的情况下以高权限执行代码。APT28和APT29均使用UAC绕过技术。"
+  },
+  "T1068": {
+    "id": "T1068",
+    "name": "Exploitation for Privilege Escalation",
+    "tactic": "Privilege Escalation",
+    "typical_prerequisites": ["T1059.001", "T1078"],
+    "typical_next_stages": ["T1003.001", "T1055", "T1547.001"],
+    "common_groups": ["G0001", "G0045", "G0007"],
+    "description": "攻击者利用软件漏洞进行权限提升。常见漏洞包括内核级漏洞、服务漏洞和驱动漏洞。成功提权后攻击者可获得系统或root级权限，执行任意操作。APT41利用多种提权漏洞。"
+  },
+  "T1078.002": {
+    "id": "T1078.002",
+    "name": "Valid Accounts: Domain Accounts",
+    "tactic": "Privilege Escalation",
+    "typical_prerequisites": ["T1003.001", "T1110.001", "T1078.001"],
+    "typical_next_stages": ["T1021.001", "T1021.002", "T1087.002", "T1003.001"],
+    "common_groups": ["G0001", "G0007", "G0045"],
+    "description": "攻击者使用窃取的域账户凭据提升权限和横向移动。域管理员账户可访问域内几乎所有系统，域用户账户可用于访问特定资源。APT29使用窃取的域凭据进行广泛横向移动。"
+  },
+  "T1078": {
+    "id": "T1078",
+    "name": "Valid Accounts",
+    "tactic": "Defense Evasion",
+    "typical_prerequisites": ["T1003.001", "T1110.001"],
+    "typical_next_stages": ["T1021.001", "T1021.002", "T1548", "T1055"],
+    "common_groups": ["G0001", "G0007", "G0045"],
+    "description": "攻击者使用窃取或破解的合法账户凭据规避防御。合法账户活动不易引起怀疑，攻击者可借此隐藏恶意行为。APT29使用合法域账户规避安全监控。"
+  },
+  "T1003.001": {
+    "id": "T1003.001",
+    "name": "OS Credential Dumping: LSASS Memory",
+    "tactic": "Credential Access",
+    "typical_prerequisites": ["T1059.001", "T1548", "T1055.001"],
+    "typical_next_stages": ["T1021.001", "T1021.002", "T1048", "T1078.002"],
+    "common_groups": ["G0001", "G0007", "G0016"],
+    "description": "攻击者从LSASS进程内存中提取凭据信息。LSASS存储多种凭据数据包括Kerberos票据、NTLM哈希和明文密码。Mimikatz是最常用的LSASS凭据提取工具。APT28、APT29和APT41均使用此技术。"
+  },
+  "T1003.003": {
+    "id": "T1003.003",
+    "name": "OS Credential Dumping: NTDS",
+    "tactic": "Credential Access",
+    "typical_prerequisites": ["T1003.001", "T1078.002", "T1021.001"],
+    "typical_next_stages": ["T1078.002", "T1021.002", "T1048"],
+    "common_groups": ["G0001", "G0007"],
+    "description": "攻击者从Active Directory数据库（NTDS.DIT）中提取凭据。需要域管理员权限，可获取域内所有用户的哈希值。此技术常在攻击者获取域控后使用，用于大规模凭据窃取。APT28和APT29使用此技术。"
+  },
+  "T1110.001": {
+    "id": "T1110.001",
+    "name": "Brute Force: Password Guessing",
+    "tactic": "Credential Access",
+    "typical_prerequisites": ["T1078.001"],
+    "typical_next_stages": ["T1078.002", "T1021.001", "T1021.002"],
+    "common_groups": ["G0001", "G0045"],
+    "description": "攻击者通过猜测密码暴力破解账户凭据。使用常见密码列表或基于目标信息的定制密码进行尝试。APT33对目标组织进行大量密码猜测攻击以获取初始访问。"
+  },
+  "T1110.003": {
+    "id": "T1110.003",
+    "name": "Brute Force: Password Spraying",
+    "tactic": "Credential Access",
+    "typical_prerequisites": [],
+    "typical_next_stages": ["T1078.001", "T1078.002", "T1021.001"],
+    "common_groups": ["G0045", "G0001"],
+    "description": "攻击者使用少量常见密码对大量账户进行尝试，以避免单一账户被多次失败登录触发告警。此技术适用于有密码复杂度要求但缺乏账户锁定策略的环境。APT33使用密码喷洒攻击。"
+  },
+  "T1558.001": {
+    "id": "T1558.001",
+    "name": "Steal or Forge Kerberos Tickets: Golden Ticket",
+    "tactic": "Credential Access",
+    "typical_prerequisites": ["T1003.001", "T1003.003"],
+    "typical_next_stages": ["T1021.002", "T1078.002", "T1048"],
+    "common_groups": ["G0001", "G0007"],
+    "description": "攻击者利用窃取的krbtgt账户哈希伪造Kerberos黄金票据，获取域内任意用户的长期有效访问权限。黄金票据可持久化域控级别的访问，即使密码被重置仍有效。APT28使用此技术维持域内持久访问。"
+  },
+  "T1552.001": {
+    "id": "T1552.001",
+    "name": "Unsecured Credentials: Credentials In Files",
+    "tactic": "Credential Access",
+    "typical_prerequisites": ["T1059.001", "T1087.001"],
+    "typical_next_stages": ["T1078", "T1021.001", "T1021.002"],
+    "common_groups": ["G0016", "G0007", "G0050"],
+    "description": "攻击者搜索本地文件系统寻找不安全存储的凭据信息。许多用户和应用在配置文件、脚本和笔记中明文存储密码。APT29在目标系统上搜索凭据文件以获取更多访问权限。"
+  },
+  "T1087.002": {
+    "id": "T1087.002",
+    "name": "Account Discovery: Domain Account",
+    "tactic": "Discovery",
+    "typical_prerequisites": ["T1059.001", "T1078.002"],
+    "typical_next_stages": ["T1110.001", "T1003.001", "T1021.001", "T1087.001"],
+    "common_groups": ["G0016", "G0007", "G0050"],
+    "description": "攻击者枚举域账户信息以发现可用目标。使用net user、LDAP查询和dclist等命令获取域内账户列表、组成员和组织结构信息。此信息用于选择横向移动目标和高价值账户。"
+  },
+  "T1087": {
+    "id": "T1087",
+    "name": "Account Discovery",
+    "tactic": "Discovery",
+    "typical_prerequisites": ["T1059.001", "T1078"],
+    "typical_next_stages": ["T1110.001", "T1003.001", "T1021.001"],
+    "common_groups": ["G0016", "G0007", "G0050"],
+    "description": "攻击者发现系统和域上的账户信息以识别可利用的目标。获取账户列表后可进行凭据攻击或选择横向移动路径。几乎所有APT组织都执行账户发现。"
+  },
+  "T1087.001": {
+    "id": "T1087.001",
+    "name": "Account Discovery: Local Account",
+    "tactic": "Discovery",
+    "typical_prerequisites": ["T1059.001", "T1078"],
+    "typical_next_stages": ["T1110.001", "T1078.001", "T1552.001"],
+    "common_groups": ["G0016", "G0007"],
+    "description": "攻击者枚举本地账户信息以发现可利用的账户。使用net user等命令获取本地用户列表，识别管理员账户和特殊权限账户。APT28在入侵后首先执行本地账户发现。"
+  },
+  "T1046": {
+    "id": "T1046",
+    "name": "Network Service Discovery",
+    "tactic": "Discovery",
+    "typical_prerequisites": ["T1059.001", "T1018"],
+    "typical_next_stages": ["T1021.001", "T1021.002", "T1021.006"],
+    "common_groups": ["G0016", "G0007"],
+    "description": "攻击者扫描网络发现可利用的服务和开放端口。使用netstat、nmap等工具获取远程系统上运行的服务信息，用于选择横向移动目标和服务利用方向。"
+  },
+  "T1018": {
+    "id": "T1018",
+    "name": "Remote System Discovery",
+    "tactic": "Discovery",
+    "typical_prerequisites": ["T1059.001", "T1078.002"],
+    "typical_next_stages": ["T1046", "T1021.001", "T1021.002"],
+    "common_groups": ["G0016", "G0007", "G0050"],
+    "description": "攻击者发现网络上的远程系统以识别横向移动目标。使用ping扫描、ARP查询、AD查询和网络扫描工具获取内网主机信息。APT28和APT29在横向移动前执行系统发现。"
+  },
+  "T1083": {
+    "id": "T1083",
+    "name": "File and Directory Discovery",
+    "tactic": "Discovery",
+    "typical_prerequisites": ["T1059.001", "T1078"],
+    "typical_next_stages": ["T1005", "T1552.001", "T1074"],
+    "common_groups": ["G0016", "G0007", "G0050"],
+    "description": "攻击者枚举文件和目录以发现有价值的数据和凭据。搜索文档、配置文件、数据库和备份文件。APT29在目标系统上广泛搜索文件以定位感兴趣的数据和凭据。"
+  },
+  "T1021.001": {
+    "id": "T1021.001",
+    "name": "Remote Services: Remote Desktop Protocol",
+    "tactic": "Lateral Movement",
+    "typical_prerequisites": ["T1003.001", "T1078.002", "T1087.002"],
+    "typical_next_stages": ["T1003.001", "T1005", "T1074", "T1113"],
+    "common_groups": ["G0001", "G0016", "G0045"],
+    "description": "攻击者利用远程桌面协议（RDP）横向移动到其他系统。需要窃取的有效账户凭据和目标系统的RDP访问权限。APT28和APT41使用RDP在域内系统间移动。"
+  },
+  "T1021.002": {
+    "id": "T1021.002",
+    "name": "Remote Services: SMB/Windows Admin Shares",
+    "tactic": "Lateral Movement",
+    "typical_prerequisites": ["T1003.001", "T1078", "T1078.002"],
+    "typical_next_stages": ["T1074", "T1041", "T1005", "T1003.001"],
+    "common_groups": ["G0001", "G0007", "G0016"],
+    "description": "攻击者利用SMB和Windows管理共享（如ADMIN$、C$）横向移动。通过窃取的凭据访问远程共享，拷贝恶意工具和payload到目标系统。APT28和APT29大量使用SMB进行横向移动。"
+  },
+  "T1021.006": {
+    "id": "T1021.006",
+    "name": "Remote Services: SSH",
+    "tactic": "Lateral Movement",
+    "typical_prerequisites": ["T1003.001", "T1078", "T1552.001"],
+    "typical_next_stages": ["T1005", "T1074", "T1048"],
+    "common_groups": ["G0001", "G0045"],
+    "description": "攻击者利用SSH协议横向移动到Linux/Unix系统。需要窃取的SSH密钥或凭据。APT41在跨平台环境中使用SSH从Windows主机移动到Linux服务器。"
+  },
+  "T1570": {
+    "id": "T1570",
+    "name": "Lateral Tool Transfer",
+    "tactic": "Lateral Movement",
+    "typical_prerequisites": ["T1021.002", "T1021.001", "T1078"],
+    "typical_next_stages": ["T1059.001", "T1003.001", "T1055"],
+    "common_groups": ["G0016", "G0007"],
+    "description": "攻击者将工具和恶意文件从一台系统转移到另一台系统以支持横向移动操作。通过共享文件夹、远程桌面复制或其他文件传输方式移动工具。APT28通过网络共享传输工具。"
+  },
+  "T1074": {
+    "id": "T1074",
+    "name": "Data Staged",
+    "tactic": "Collection",
+    "typical_prerequisites": ["T1021.002", "T1003.001", "T1005", "T1083"],
+    "typical_next_stages": ["T1041", "T1048", "T1560"],
+    "common_groups": ["G0001", "G0016", "G0050"],
+    "description": "攻击者将收集的数据集中暂存到中间位置以便后续窃取。在数据窃取前先将分散的数据文件汇聚到统一目录或暂存区，便于打包和传输。APT29创建暂存目录存放窃取的数据。"
+  },
+  "T1005": {
+    "id": "T1005",
+    "name": "Data from Local System",
+    "tactic": "Collection",
+    "typical_prerequisites": ["T1059.001", "T1078", "T1083"],
+    "typical_next_stages": ["T1074", "T1560", "T1048"],
+    "common_groups": ["G0016", "G0007", "G0050"],
+    "description": "攻击者从本地系统收集数据。搜索感兴趣文件、数据库和配置信息，将数据复制到暂存位置准备窃取。APT29从入侵系统本地收集邮件、文档和配置数据。"
+  },
+  "T1039": {
+    "id": "T1039",
+    "name": "Data from Network Shared Drive",
+    "tactic": "Collection",
+    "typical_prerequisites": ["T1021.002", "T1078", "T1083"],
+    "typical_next_stages": ["T1074", "T1560", "T1048"],
+    "common_groups": ["G0001", "G0016"],
+    "description": "攻击者从网络共享驱动器收集数据。使用窃取的凭据访问共享文件夹，搜索和下载感兴趣的文件。APT28从网络共享收集组织内部文档和敏感信息。"
+  },
+  "T1113": {
+    "id": "T1113",
+    "name": "Screen Capture",
+    "tactic": "Collection",
+    "typical_prerequisites": ["T1059.001", "T1021.001"],
+    "typical_next_stages": ["T1074", "T1048"],
+    "common_groups": ["G0016", "G0007"],
+    "description": "攻击者截取桌面屏幕截图收集信息。通过定时截图获取用户活动、打开的文档和应用程序界面信息。APT28使用截图工具监控目标用户活动并收集敏感信息。"
+  },
+  "T1056.001": {
+    "id": "T1056.001",
+    "name": "Input Capture: Keylogging",
+    "tactic": "Collection",
+    "typical_prerequisites": ["T1059.001", "T1547.001"],
+    "typical_next_stages": ["T1074", "T1552.001", "T1078"],
+    "common_groups": ["G0016", "G0050", "G0032"],
+    "description": "攻击者记录用户键盘输入以收集凭据和敏感信息。键盘记录器可捕获密码、搜索内容和通信内容。APT28和APT33部署键盘记录器窃取凭据。"
+  },
+  "T1560": {
+    "id": "T1560",
+    "name": "Archive Collected Data",
+    "tactic": "Collection",
+    "typical_prerequisites": ["T1074", "T1005"],
+    "typical_next_stages": ["T1048", "T1041"],
+    "common_groups": ["G0001", "G0016", "G0050"],
+    "description": "攻击者将收集的数据打包压缩以便窃取。使用ZIP、RAR、7z等格式压缩数据以减小传输体积和规避检测。加密压缩还可防止安全工具扫描内容。APT29使用RAR压缩窃取数据。"
+  },
+  "T1071.001": {
+    "id": "T1071.001",
+    "name": "Application Layer Protocol: Web Protocols",
+    "tactic": "Command and Control",
+    "typical_prerequisites": ["T1059.001", "T1547.001"],
+    "typical_next_stages": ["T1005", "T1074", "T1059.001"],
+    "common_groups": ["G0016", "G0007", "G0050"],
+    "description": "攻击者使用HTTP/HTTPS协议与C2服务器通信。Web协议流量与正常浏览流量混合，难以被检测。APT28和APT29广泛使用HTTPS进行C2通信以隐蔽恶意流量。"
+  },
+  "T1071.004": {
+    "id": "T1071.004",
+    "name": "Application Layer Protocol: DNS",
+    "tactic": "Command and Control",
+    "typical_prerequisites": ["T1059.001", "T1547.001"],
+    "typical_next_stages": ["T1005", "T1059.001", "T1074"],
+    "common_groups": ["G0016", "G0045"],
+    "description": "攻击者使用DNS协议与C2服务器通信。DNS隧道技术可在DNS查询和响应中嵌入命令和数据，因DNS流量普遍允许通过防火墙而隐蔽性极高。APT28使用DNS进行C2通信。"
+  },
+  "T1573.001": {
+    "id": "T1573.001",
+    "name": "Encrypted Channel: Symmetric Cryptography",
+    "tactic": "Command and Control",
+    "typical_prerequisites": ["T1071.001", "T1071.004"],
+    "typical_next_stages": ["T1059.001", "T1005", "T1074"],
+    "common_groups": ["G0016", "G0007"],
+    "description": "攻击者使用对称加密算法加密C2通信流量。加密通信防止网络监控和分析工具识别恶意流量内容。APT28使用自定义加密算法保护C2通信。"
+  },
+  "T1105": {
+    "id": "T1105",
+    "name": "Ingress Tool Transfer",
+    "tactic": "Command and Control",
+    "typical_prerequisites": ["T1071.001", "T1071.004"],
+    "typical_next_stages": ["T1059.001", "T1055", "T1027", "T1547.001"],
+    "common_groups": ["G0016", "G0007", "G0050"],
+    "description": "攻击者从C2服务器或其他外部来源向目标系统传输工具和文件。下载的文件包括后续攻击工具、payload和配置文件。APT28和APT29通过C2通道下载额外工具。"
+  },
+  "T1048": {
+    "id": "T1048",
+    "name": "Exfiltration Over Alternative Protocol",
+    "tactic": "Exfiltration",
+    "typical_prerequisites": ["T1074", "T1003.001", "T1560"],
+    "typical_next_stages": [],
+    "common_groups": ["G0001", "G0016"],
+    "description": "攻击者使用与C2通信不同的协议窃取数据，以避免同一协议上的大量数据传输引起注意。常见方法包括使用FTP、HTTP、DNS和云存储服务窃取数据。APT28使用多种协议窃取数据。"
+  },
+  "T1041": {
+    "id": "T1041",
+    "name": "Exfiltration Over C2 Channel",
+    "tactic": "Exfiltration",
+    "typical_prerequisites": ["T1074", "T1021.002", "T1560"],
+    "typical_next_stages": [],
+    "common_groups": ["G0001", "G0016"],
+    "description": "攻击者通过已建立的C2通信通道窃取数据。数据混入正常C2流量中传输，减少额外连接的需求。APT28通过C2通道窃取数据以减少暴露风险。"
+  },
+  "T1567.002": {
+    "id": "T1567.002",
+    "name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage",
+    "tactic": "Exfiltration",
+    "typical_prerequisites": ["T1074", "T1560", "T1071.001"],
+    "typical_next_stages": [],
+    "common_groups": ["G0016", "G0050"],
+    "description": "攻击者将数据窃取到云存储服务（如Google Drive、OneDrive、Dropbox）。云存储服务流量通常被允许通过防火墙，攻击者可利用合法云服务隐蔽数据传输。APT28使用云存储窃取数据。"
+  },
+  "T1486": {
+    "id": "T1486",
+    "name": "Data Encrypted for Impact",
+    "tactic": "Impact",
+    "typical_prerequisites": ["T1059.001", "T1055", "T1482"],
+    "typical_next_stages": [],
+    "common_groups": ["G0045", "G0001"],
+    "description": "攻击者加密目标系统上的数据造成破坏影响。勒索软件使用此技术加密受害者文件并要求支付赎金。APT41和多个勒索软件组织使用数据加密造成影响。"
+  },
+  "T1489": {
+    "id": "T1489",
+    "name": "Service Stop",
+    "tactic": "Impact",
+    "typical_prerequisites": ["T1059.001", "T1548"],
+    "typical_next_stages": [],
+    "common_groups": ["G0045", "G0001"],
+    "description": "攻击者停止系统服务造成业务中断。可停止关键业务服务、安全服务和基础设施服务。勒索软件经常在加密前停止防病毒和备份服务以确保加密操作不受阻碍。"
+  },
+  "T1490": {
+    "id": "T1490",
+    "name": "Inhibit System Recovery",
+    "tactic": "Impact",
+    "typical_prerequisites": ["T1059.001", "T1548"],
+    "typical_next_stages": ["T1486"],
+    "common_groups": ["G0045", "G0001"],
+    "description": "攻击者破坏系统恢复机制以增大影响和阻碍恢复。包括删除卷影副本、清除系统还原点和禁用备份服务。勒索软件在加密操作前先破坏恢复机制确保受害者无法恢复数据。"
+  },
+  "T1595.001": {
+    "id": "T1595.001",
+    "name": "Active Scanning: Scanning IP Blocks",
+    "tactic": "Reconnaissance",
+    "typical_prerequisites": [],
+    "typical_next_stages": ["T1190", "T1595.002", "T1589"],
+    "common_groups": ["G0045", "G0001", "G0016"],
+    "description": "攻击者在攻击前主动扫描目标组织的IP地址块以发现可利用的系统和服务。通过端口扫描和IP枚举识别面向公众的应用和开放端口，为漏洞利用提供信息基础。APT33在攻击前执行广泛IP扫描。"
+  },
+  "T1592.001": {
+    "id": "T1592.001",
+    "name": "Gather Victim Host Information: Hardware",
+    "tactic": "Reconnaissance",
+    "typical_prerequisites": [],
+    "typical_next_stages": ["T1595.001", "T1190", "T1566.001"],
+    "common_groups": ["G0016", "G0050"],
+    "description": "攻击者在攻击前收集目标硬件信息。包括处理器架构、设备型号和配置信息，用于选择适合的漏洞利用和攻击工具。APT28在鱼叉钓鱼前研究目标使用的硬件平台。"
+  },
+  "T1589": {
+    "id": "T1589",
+    "name": "Gather Victim Identity Information",
+    "tactic": "Reconnaissance",
+    "typical_prerequisites": [],
+    "typical_next_stages": ["T1566.001", "T1566.002", "T1595.001"],
+    "common_groups": ["G0016", "G0050", "G0032"],
+    "description": "攻击者在攻击前收集目标人员身份信息。包括员工姓名、职务、邮箱地址和社交关系，用于构造针对性的钓鱼邮件和选择攻击目标。APT28详细研究目标人员信息以优化钓鱼攻击。"
+  },
+  "T1583.001": {
+    "id": "T1583.001",
+    "name": "Acquire Infrastructure: Domains",
+    "tactic": "Resource Development",
+    "typical_prerequisites": [],
+    "typical_next_stages": ["T1071.001", "T1566.002", "T1189"],
+    "common_groups": ["G0016", "G0050", "G0007"],
+    "description": "攻击者注册或购买域名用于支持攻击操作。域名可用于C2通信、钓鱼网站和水坑攻击。攻击者选择与目标组织相似的域名进行钓鱼攻击。APT28注册大量仿冒域名。"
+  },
+  "T1587.001": {
+    "id": "T1587.001",
+    "name": "Develop Capabilities: Malware",
+    "tactic": "Resource Development",
+    "typical_prerequisites": [],
+    "typical_next_stages": ["T1566.001", "T1547.001", "T1059.001"],
+    "common_groups": ["G0016", "G0007", "G0050"],
+    "description": "攻击者开发定制恶意软件用于攻击操作。自主开发的恶意软件更难被安全厂商检测和分析，可针对特定目标环境优化功能。APT28和APT29开发高度定制化的恶意工具。"
+  },
+  "T1588.002": {
+    "id": "T1588.002",
+    "name": "Obtain Capabilities: Tool",
+    "tactic": "Resource Development",
+    "typical_prerequisites": [],
+    "typical_next_stages": ["T1059.001", "T1003.001", "T1055"],
+    "common_groups": ["G0016", "G0007", "G0045"],
+    "description": "攻击者获取现成工具（包括开源工具、商用工具和破解的安全工具）用于攻击操作。Mimikatz、Cobalt Strike和Metasploit是被多个APT组织广泛使用的现成工具。"
+  },
+  "T1482": {
+    "id": "T1482",
+    "name": "Domain Trust Discovery",
+    "tactic": "Discovery",
+    "typical_prerequisites": ["T1078.002", "T1059.001"],
+    "typical_next_stages": ["T1003.003", "T1021.002", "T1558.001"],
+    "common_groups": ["G0001", "G0007", "G0016"],
+    "description": "攻击者发现域信任关系以了解域结构并规划横向移动路径。使用nltest、dsquery等工具枚举域信任和森林关系。域信任信息帮助攻击者选择跨域攻击路径。APT28使用域信任发现规划横向移动。"
+  },
+  "T1210": {
+    "id": "T1210",
+    "name": "Exploitation of Remote Services",
+    "tactic": "Lateral Movement",
+    "typical_prerequisites": ["T1046", "T1087.002", "T1003.001"],
+    "typical_next_stages": ["T1059.001", "T1003.001", "T1547.001", "T1055"],
+    "common_groups": ["G0001", "G0045"],
+    "description": "攻击者利用远程服务中的漏洞进行横向移动。包括利用RDP、SMB、SSH和VPN服务中的已知漏洞。APT41利用远程服务漏洞在内网中快速横向移动。"
+  },
+  "T1098": {
+    "id": "T1098",
+    "name": "Account Manipulation",
+    "tactic": "Persistence",
+    "typical_prerequisites": ["T1078.002", "T1003.001"],
+    "typical_next_stages": ["T1021.001", "T1021.002", "T1078.002"],
+    "common_groups": ["G0001", "G0007"],
+    "description": "攻击者操纵账户属性以维持访问权限或提升权限。包括修改组成员关系、添加权限和修改密码策略。APT29操纵Azure AD账户属性以维持对云环境的持久访问。"
+  }
+}

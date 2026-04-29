@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}系统配置 - SOC Agent{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>系统配置</h1>
+</div>
+<div class="config-card">
+    <div class="config-section">
+        <h2>LLM提供商</h2>
+        <table class="info-table">
+            <tr><td>当前提供商</td><td>{{ llm_provider }}</td></tr>
+            <tr><td>已用Token数</td><td>{{ llm_tokens }}</td></tr>
+        </table>
+        <div class="config-actions">
+            <button class="btn btn-sm" onclick="switchProvider('mock')">切换到Mock</button>
+            <button class="btn btn-sm" onclick="switchProvider('openai')">切换到OpenAI</button>
+            <button class="btn btn-sm" onclick="switchProvider('anthropic')">切换到Anthropic</button>
+            <button class="btn btn-sm" onclick="switchProvider('local')">切换到本地模型</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function switchProvider(provider) {
+    fetch('/api/v1/config/switch-provider', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({provider: provider})
+    })
+    .then(r => r.json())
+    .then(data => { alert('已切换: ' + data.provider); location.reload(); });
+}
+</script>
+{% endblock %}

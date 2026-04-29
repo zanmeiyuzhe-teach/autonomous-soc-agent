@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}告警列表 - SOC Agent{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>告警列表</h1>
+</div>
+<div class="alert-table-container">
+    <table class="alert-table">
+        <thead>
+            <tr>
+                <th>告警ID</th>
+                <th>时间</th>
+                <th>源主机</th>
+                <th>告警类型</th>
+                <th>严重性</th>
+                <th>主机角色</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for alert in alerts %}
+            <tr class="severity-row-{{ alert.severity|default('medium') }}">
+                <td>{{ alert.alert_id }}</td>
+                <td>{{ alert.timestamp }}</td>
+                <td>{{ alert.source_host }}</td>
+                <td>{{ alert.alert_type }}</td>
+                <td><span class="severity-badge severity-{{ alert.severity|default('medium') }}">{{ alert.severity|default('medium') }}</span></td>
+                <td>{{ alert.source_host_role }}</td>
+                <td>
+                    <a href="/alerts/{{ alert.alert_id }}" class="btn btn-sm">详情</a>
+                    <button class="btn btn-sm btn-primary" onclick="runPipeline('{{ alert.alert_id }}')">流水线</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function runPipeline(alertId) {
+    fetch('/api/v1/pipeline/run', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({alert_id: alertId})
+    })
+    .then(r => r.json())
+    .then(data => {
+        alert('流水线完成: ' + data.state + '\n分类: ' + (data.triage_result?.classification || 'N/A'));
+    });
+}
+</script>
+{% endblock %}

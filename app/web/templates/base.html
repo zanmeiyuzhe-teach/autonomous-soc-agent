@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}自主安全运营多智能体系统{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2>SOC Agent</h2>
+            <p class="subtitle">自主安全运营</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/" class="{% if request.path == '/' %}active{% endif %}">仪表板</a></li>
+            <li><a href="/alerts" class="{% if request.path == '/alerts' %}active{% endif %}">告警列表</a></li>
+            <li><a href="/mitre-matrix" class="{% if request.path == '/mitre-matrix' %}active{% endif %}">ATT&CK矩阵</a></li>
+            <li><a href="/demo" class="{% if request.path == '/demo' %}active{% endif %}">Demo演示</a></li>
+            <li><a href="/config" class="{% if request.path == '/config' %}active{% endif %}">系统配置</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p class="llm-badge">LLM: {{ llm_provider|default('mock') }}</p>
+        </div>
+    </nav>
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

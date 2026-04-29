@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}响应剧本 - SOC Agent{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>响应剧本: {{ alert_id }}</h1>
+</div>
+<div class="action-buttons">
+    <button class="btn btn-primary" onclick="generatePlaybook('{{ alert_id }}')">生成响应剧本</button>
+</div>
+<div id="playbook-result" class="detail-card" style="display:none">
+    <div id="playbook-content"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function generatePlaybook(alertId) {
+    fetch('/api/v1/playbooks/' + alertId, {method: 'POST'})
+    .then(r => r.json())
+    .then(data => {
+        document.getElementById('playbook-result').style.display = 'block';
+        let html = '<h2>响应剧本</h2>';
+        html += '<p>技术组合: ' + (data.technique_combination?.join(', ') || 'N/A') + '</p>';
+        html += '<p>预计执行时间: ' + (data.estimated_execution_time || 'N/A') + '</p>';
+        html += '<p>需要审批: ' + (data.requires_approval ? '是' : '否') + '</p>';
+        html += '<h3>执行步骤</h3>';
+        if (data.steps) {
+            data.steps.forEach(step => {
+                html += '<div class="playbook-step">';
+                html += '<div class="step-header">';
+                html += '<span class="step-num">#' + step.step_number + '</span>';
+                html += '<span class="step-type ' + step.action_type + '">' + step.action_type + '</span>';
+                html += '<span class="step-risk risk-' + step.risk_level + '">风险: ' + step.risk_level + '</span>';
+                html += '</div>';
+                html += '<p>' + step.description + '</p>';
+                html += '<p><small>针对技术: ' + step.technique_addressed + '</small></p>';
+                html += '</div>';
+            });
+        }
+        html += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+        document.getElementById('playbook-content').innerHTML = html;
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,196 @@
+{
+  "dev_user_jzhang": {
+    "username": "dev_user_jzhang",
+    "display_name": "张杰（Jie Zhang）",
+    "department": "技术研发部",
+    "role": "高级开发工程师",
+    "email": "jzhang@company.cn",
+    "groups": [
+      "Domain_Users",
+      "Dev_Team_Group",
+      "CI_CD_Operators",
+      "Code_Reviewers",
+      "K8s_Admin_Delegated"
+    ],
+    "privilege_level": "standard",
+    "account_created": "2022-03-15T00:00:00Z",
+    "last_logon": "2026-04-29T20:30:00Z",
+    "last_logon_host": "WS-DEV-018",
+    "normal_logon_hours": "09:00-20:00",
+    "normal_logon_hosts": ["WS-DEV-018", "WS-DEV-019", "WS-DEV-020"],
+    "recent_behavior_flags": [
+      {
+        "flag": "frequent_powershell_usage",
+        "severity": "low",
+        "description": "频繁使用PowerShell脚本，但均与CI/CD构建流程相关",
+        "first_seen": "2025-06-01",
+        "context": "dev_team_ci_cd_standard",
+        "status": "verified_legitimate"
+      },
+      {
+        "flag": "execution_policy_bypass",
+        "severity": "low",
+        "description": "多次使用-ExecutionPolicy Bypass参数，为公司开发团队CI/CD脚本标准配置",
+        "first_seen": "2025-06-01",
+        "context": "dev_team_policy_standard",
+        "status": "verified_legitimate"
+      },
+      {
+        "flag": "encoded_command_usage",
+        "severity": "low",
+        "description": "使用-EncodedCommand参数传递配置，为CI/CD参数化构建标准流程",
+        "first_seen": "2025-08-01",
+        "context": "dev_team_config_encoding",
+        "status": "verified_legitimate"
+      },
+      {
+        "flag": "internal_port_scanning",
+        "severity": "low",
+        "description": "对内部网段执行端口扫描，为容器环境部署测试所需",
+        "first_seen": "2026-01-15",
+        "context": "k8s_deployment_verification",
+        "status": "verified_legitimate"
+      },
+      {
+        "flag": "sysinternals_tool_usage",
+        "severity": "low",
+        "description": "使用Sysinternals工具集进行性能调试",
+        "first_seen": "2026-03-01",
+        "context": "dev_performance_debugging",
+        "status": "verified_legitimate"
+      }
+    ],
+    "behavior_summary": "正常开发人员行为模式：工作时间稳定，主机使用范围固定，所有PowerShell活动与CI/CD流程关联，无凭据异常访问，无异常网络连接",
+    "risk_score": 0.05,
+    "risk_classification": "low_risk_normal_behavior"
+  },
+  "fin_user_wli": {
+    "username": "fin_user_wli",
+    "display_name": "王丽（Li Wang）",
+    "department": "财务部",
+    "role": "财务分析师",
+    "email": "wli@company.cn",
+    "groups": [
+      "Domain_Users",
+      "Finance_Group",
+      "Quarterly_Report_Access",
+      "Salary_Data_Viewers"
+    ],
+    "privilege_level": "standard",
+    "account_created": "2021-07-20T00:00:00Z",
+    "last_logon": "2026-04-29T20:15:00Z",
+    "last_logon_host": "FIN-SRV-015",
+    "normal_logon_hours": "09:00-18:00",
+    "normal_logon_hosts": ["FIN-SRV-015", "WS-FIN-022"],
+    "recent_behavior_flags": [
+      {
+        "flag": "abnormal_logon_time",
+        "severity": "high",
+        "description": "凌晨01:15登录FIN-SRV-015，严重偏离正常工作时间（09:00-18:00）",
+        "first_seen": "2026-04-29",
+        "context": "gold_dragon_backdoor_activity",
+        "status": "suspicious_unexplained"
+      },
+      {
+        "flag": "abnormal_logon_location",
+        "severity": "medium",
+        "description": "通过VPN从东南亚地区登录，该用户通常仅在北京总部办公",
+        "first_seen": "2026-04-29",
+        "context": "possible_credential_compromise",
+        "status": "suspicious_unexplained"
+      },
+      {
+        "flag": "privilege_escalation",
+        "severity": "critical",
+        "description": "账户从Domain_Users提升至Domain_Admins，未经IT部门授权",
+        "first_seen": "2026-04-29",
+        "context": "gold_dragon_local_exploit",
+        "status": "confirmed_malicious"
+      },
+      {
+        "flag": "credential_dumping_source",
+        "severity": "critical",
+        "description": "账户关联Mimikatz凭据转Dump执行，该用户身份被GoldDragon后门利用",
+        "first_seen": "2026-04-28",
+        "context": "apt_post_exploitation",
+        "status": "confirmed_malicious"
+      },
+      {
+        "flag": "mass_data_access",
+        "severity": "high",
+        "description": "异常批量访问财务以外共享文件夹（HR、工程、法务），正常仅访问财务数据",
+        "first_seen": "2026-04-29",
+        "context": "data_collection_for_exfiltration",
+        "status": "suspicious_unexplained"
+      },
+      {
+        "flag": "spear_phishing_victim",
+        "severity": "critical",
+        "description": "收到并执行伪装为财务报表更新的鱼叉钓鱼邮件附件",
+        "first_seen": "2026-04-28",
+        "context": "gold_dragon_initial_access",
+        "status": "confirmed_malicious"
+      },
+      {
+        "flag": "dcsync_execution",
+        "severity": "critical",
+        "description": "该账户（已提权后）执行DCSync操作窃取全域密码哈希",
+        "first_seen": "2026-04-29",
+        "context": "apt_domain_compromise",
+        "status": "confirmed_malicious"
+      }
+    ],
+    "behavior_summary": "高度异常行为：账户被GoldDragon APT组织通过鱼叉钓鱼获取初始访问后完全劫持，凭据被用于提权、横向移动、凭据窃取和数据外泄。正常工作模式完全被破坏。",
+    "risk_score": 0.95,
+    "risk_classification": "critical_risk_apt_compromised"
+  },
+  "admin_user_root": {
+    "username": "admin_user_root",
+    "display_name": "系统管理员（Domain Admin）",
+    "department": "IT运维部",
+    "role": "域管理员",
+    "email": "rootadmin@company.cn",
+    "groups": [
+      "Domain_Admins",
+      "Enterprise_Admins",
+      "Schema_Admins",
+      "DNS_Admins",
+      "Group_Policy_Creator_Owners"
+    ],
+    "privilege_level": "domain_admin",
+    "account_created": "2019-01-01T00:00:00Z",
+    "last_logon": "2026-04-29T17:15:00Z",
+    "last_logon_host": "DC-01",
+    "normal_logon_hours": "08:00-22:00（含加班维护时段）",
+    "normal_logon_hosts": ["DC-01", "DC-02", "SRV-APP-01", "SRV-APP-02", "SRV-DB-02"],
+    "recent_behavior_flags": [
+      {
+        "flag": "brute_force_target",
+        "severity": "high",
+        "description": "域管理员账户成为暴力破解攻击目标，28次失败登录尝试被检测",
+        "first_seen": "2026-04-29",
+        "context": "external_attack_target",
+        "status": "attack_detected_blocked"
+      },
+      {
+        "flag": "token_stolen",
+        "severity": "critical",
+        "description": "管理员令牌被WS-DEV-042上Cobalt Strike Beacon通过DuplicateTokenEx窃取",
+        "first_seen": "2026-04-29",
+        "context": "cobalt_strike_make_token",
+        "status": "confirmed_malicious"
+      },
+      {
+        "flag": "golden_ticket_forged",
+        "severity": "critical",
+        "description": "检测到使用伪造的域管理员Kerberos票据（黄金票据），票据有效期10年，为异常伪造",
+        "first_seen": "2026-04-29",
+        "context": "kerberos_golden_ticket_attack",
+        "status": "confirmed_malicious"
+      }
+    ],
+    "behavior_summary": "域管理员账户本身操作正常，但成为攻击重点目标：遭外部暴力破解、令牌被Beacon窃取、Kerberos黄金票据被伪造。需立即进行全域安全加固。",
+    "risk_score": 0.80,
+    "risk_classification": "critical_risk_targeted_compromised_token"
+  }
+}

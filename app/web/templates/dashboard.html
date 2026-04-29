@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}仪表板 - SOC Agent{% endblock %}
+{% block content %}
+<div class="dashboard">
+    <div class="stats-grid">
+        <div class="stat-card critical">
+            <h3>严重告警</h3>
+            <span class="stat-value">{{ stats.critical_count|default(0) }}</span>
+        </div>
+        <div class="stat-card high">
+            <h3>高危告警</h3>
+            <span class="stat-value">{{ stats.high_count|default(0) }}</span>
+        </div>
+        <div class="stat-card medium">
+            <h3>中危告警</h3>
+            <span class="stat-value">{{ stats.medium_count|default(0) }}</span>
+        </div>
+        <div class="stat-card low">
+            <h3>低危告警</h3>
+            <span class="stat-value">{{ stats.low_count|default(0) }}</span>
+        </div>
+        <div class="stat-card info">
+            <h3>总告警数</h3>
+            <span class="stat-value">{{ stats.total_alerts|default(0) }}</span>
+        </div>
+        <div class="stat-card tokens">
+            <h3>LLM Provider</h3>
+            <span class="stat-value">{{ stats.llm_provider|default('mock') }}</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>最近告警</h2>
+        <div class="alert-feed">
+            {% for alert in alerts %}
+            <div class="alert-item severity-{{ alert.severity|default('medium') }}">
+                <div class="alert-header">
+                    <span class="alert-id">{{ alert.alert_id }}</span>
+                    <span class="severity-badge severity-{{ alert.severity|default('medium') }}">{{ alert.severity|default('medium') }}</span>
+                    <span class="alert-time">{{ alert.timestamp }}</span>
+                </div>
+                <div class="alert-body">
+                    <p><strong>{{ alert.alert_type }}</strong></p>
+                    <p>{{ alert.description[:100] }}...</p>
+                    <p class="alert-host">{{ alert.source_host }} ({{ alert.source_ip }})</p>
+                </div>
+                <div class="alert-actions">
+                    <a href="/alerts/{{ alert.alert_id }}" class="btn btn-sm">查看详情</a>
+                    <button class="btn btn-sm btn-primary" onclick="runPipeline('{{ alert.alert_id }}')">运行流水线</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function runPipeline(alertId) {
+    fetch('/api/v1/pipeline/run', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({alert_id: alertId})
+    })
+    .then(r => r.json())
+    .then(data => {
+        alert('流水线执行完成! 状态: ' + data.state);
+        console.log(data);
+    });
+}
+</script>
+{% endblock %}

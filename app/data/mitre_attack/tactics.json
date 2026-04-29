@@ -1,0 +1,86 @@
+[
+  {
+    "id": "TA0043",
+    "name": "Reconnaissance",
+    "short_name": "reconnaissance",
+    "description": "攻击者试图收集信息以规划未来行动。侦察阶段包括主动和被动信息收集技术，如扫描目标网络、收集员工信息、搜索公开数据等，为后续攻击提供基础情报。"
+  },
+  {
+    "id": "TA0042",
+    "name": "Resource Development",
+    "short_name": "resource-development",
+    "description": "攻击者试图建立资源以支持攻击行动。资源开发阶段包括创建基础设施、开发恶意软件、获取账户、建立能力等，为后续攻击行动准备所需的一切资源和条件。"
+  },
+  {
+    "id": "TA0001",
+    "name": "Initial Access",
+    "short_name": "initial-access",
+    "description": "攻击者试图进入目标网络。初始访问阶段涵盖攻击者获取对目标网络初始立足点的技术，包括利用公开应用漏洞、钓鱼攻击、供应链攻击、可信关系利用等多种入侵途径。"
+  },
+  {
+    "id": "TA0002",
+    "name": "Execution",
+    "short_name": "execution",
+    "description": "攻击者试图运行恶意代码。执行阶段是攻击者在目标系统上执行恶意代码或命令的技术集合，包括命令行执行、脚本执行、恶意文件执行等多种方式，是攻击链中的核心行动环节。"
+  },
+  {
+    "id": "TA0003",
+    "name": "Persistence",
+    "short_name": "persistence",
+    "description": "攻击者试图维持对系统的持久访问。持久化阶段包括攻击者在系统上建立持久立足点的技术，确保即使系统重启、账户更换或其他中断发生，攻击者仍能保持对目标系统的访问权限。"
+  },
+  {
+    "id": "TA0004",
+    "name": "Privilege Escalation",
+    "short_name": "privilege-escalation",
+    "description": "攻击者试图获得更高级别权限。权限提升阶段涵盖攻击者获取更高权限的技术，包括从普通用户提升到管理员、从本地账户提升到域账户等，以便在系统或网络上获得更大控制权。"
+  },
+  {
+    "id": "TA0005",
+    "name": "Defense Evasion",
+    "short_name": "defense-evasion",
+    "description": "攻击者试图逃避防御检测。防御规避阶段包括攻击者用来规避检测和回避防御措施的技术，如混淆恶意代码、禁用安全工具、清除日志、伪装合法进程等，确保攻击行动不被发现和阻止。"
+  },
+  {
+    "id": "TA0006",
+    "name": "Credential Access",
+    "short_name": "credential-access",
+    "description": "攻击者试图窃取账户凭据。凭据访问阶段涵盖攻击者窃取系统、服务或网络账户凭据的技术，包括抓取密码哈希、窃取令牌、键盘记录、内存凭据提取等，为横向移动和权限提升提供关键条件。"
+  },
+  {
+    "id": "TA0007",
+    "name": "Discovery",
+    "short_name": "discovery",
+    "description": "攻击者试图了解目标环境。发现阶段包括攻击者探索和了解目标系统与网络环境的技术，如枚举用户账户、扫描网络、查询系统信息等，帮助攻击者掌握环境细节以规划后续攻击行动。"
+  },
+  {
+    "id": "TA0008",
+    "name": "Lateral Movement",
+    "short_name": "lateral-movement",
+    "description": "攻击者试图在网络中横向移动。横向移动阶段涵盖攻击者在网络中从一个系统移动到另一个系统的技术，包括远程服务利用、凭据重用、跳板攻击等，帮助攻击者扩展控制范围并接近最终目标。"
+  },
+  {
+    "id": "TA0009",
+    "name": "Collection",
+    "short_name": "collection",
+    "description": "攻击者试图收集目标数据。收集阶段包括攻击者从目标系统和网络收集感兴趣数据的技术，如截取屏幕、键盘记录、数据搜索与汇聚等，为后续数据窃取和泄露准备所需数据。"
+  },
+  {
+    "id": "TA0011",
+    "name": "Command and Control",
+    "short_name": "command-and-control",
+    "description": "攻击者试图与被控系统建立通信渠道。命令与控制阶段涵盖攻击者与被控系统之间建立通信通道的技术，包括使用合法协议、加密通道、代理中继、自定义协议等，确保攻击者能够远程指挥和操控目标系统。"
+  },
+  {
+    "id": "TA0010",
+    "name": "Exfiltration",
+    "short_name": "exfiltration",
+    "description": "攻击者试图窃取数据并转移出去。数据窃取阶段涵盖攻击者将收集的数据从目标网络转移出去的技术，包括通过C2通道传输、使用替代协议外传、物理介质拷贝等多种方式将数据泄露到攻击者控制的位置。"
+  },
+  {
+    "id": "TA0040",
+    "name": "Impact",
+    "short_name": "impact",
+    "description": "攻击者试图破坏系统或数据完整性。影响阶段包括攻击者通过破坏、篡改、删除等手段对目标系统或数据造成直接损害的技术，如数据加密勒索、磁盘擦除、服务拒绝攻击、资源劫持等，实现最终破坏目标。"
+  }
+]

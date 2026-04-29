@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}分析结果 - SOC Agent{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>分析结果: {{ alert_id }}</h1>
+</div>
+<div class="action-buttons">
+    <button class="btn btn-primary" onclick="runAnalysis('{{ alert_id }}')">运行完整分析</button>
+</div>
+<div id="analysis-results" class="detail-card" style="display:none">
+    <div class="detail-section">
+        <h2>威胁卡片 (Threat Card)</h2>
+        <div id="threat-card"></div>
+    </div>
+    <div class="detail-section">
+        <h2>攻击链推理</h2>
+        <div id="attack-narrative"></div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function runAnalysis(alertId) {
+    fetch('/api/v1/analysis/' + alertId, {method: 'GET'})
+    .then(r => r.json())
+    .then(data => {
+        document.getElementById('analysis-results').style.display = 'block';
+        document.getElementById('threat-card').innerHTML = '<pre>' + JSON.stringify(data.threat_card, null, 2) + '</pre>';
+        document.getElementById('attack-narrative').innerHTML = '<pre>' + JSON.stringify(data.attack_narrative, null, 2) + '</pre>';
+    });
+}
+</script>
+{% endblock %}

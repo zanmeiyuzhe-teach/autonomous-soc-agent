@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}告警详情 - SOC Agent{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>告警详情: {{ alert.alert_id }}</h1>
+</div>
+<div class="detail-card">
+    <div class="detail-section">
+        <h2>基本信息</h2>
+        <table class="info-table">
+            <tr><td>告警ID</td><td>{{ alert.alert_id }}</td></tr>
+            <tr><td>时间</td><td>{{ alert.timestamp }}</td></tr>
+            <tr><td>源主机</td><td>{{ alert.source_host }} ({{ alert.source_ip }})</td></tr>
+            <tr><td>告警类型</td><td>{{ alert.alert_type }}</td></tr>
+            <tr><td>严重性</td><td><span class="severity-badge severity-{{ alert.severity }}">{{ alert.severity }}</span></td></tr>
+            <tr><td>主机角色</td><td>{{ alert.source_host_role }}</td></tr>
+            <tr><td>24h关联告警</td><td>{{ alert.related_alerts_count_24h }}</td></tr>
+        </table>
+    </div>
+    <div class="detail-section">
+        <h2>告警描述</h2>
+        <p>{{ alert.description }}</p>
+    </div>
+    <div class="detail-section">
+        <h2>原始日志</h2>
+        <pre>{{ alert.raw_log }}</pre>
+    </div>
+    <div class="action-buttons">
+        <button class="btn btn-primary" onclick="runTriage('{{ alert.alert_id }}')">运行分诊</button>
+        <button class="btn btn-primary" onclick="runFullPipeline('{{ alert.alert_id }}')">运行完整流水线</button>
+    </div>
+    <div id="result-panel" class="detail-section" style="display:none">
+        <h2>分析结果</h2>
+        <pre id="result-json"></pre>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function runTriage(alertId) {
+    fetch('/api/v1/alerts/' + alertId + '/triage', {method: 'POST'})
+    .then(r => r.json())
+    .then(data => {
+        document.getElementById('result-panel').style.display = 'block';
+        document.getElementById('result-json').textContent = JSON.stringify(data, null, 2);
+    });
+}
+function runFullPipeline(alertId) {
+    fetch('/api/v1/pipeline/run', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({alert_id: alertId})
+    })
+    .then(r => r.json())
+    .then(data => {
+        document.getElementById('result-panel').style.display = 'block';
+        document.getElementById('result-json').textContent = JSON.stringify(data, null, 2);
+    });
+}
+</script>
+{% endblock %}

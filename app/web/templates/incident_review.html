@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}事后溯源 - SOC Agent{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>事后溯源: {{ alert_id }}</h1>
+</div>
+<div class="action-buttons">
+    <button class="btn btn-primary" onclick="runReview('{{ alert_id }}')">生成事后溯源报告</button>
+</div>
+<div id="review-result" class="detail-card" style="display:none">
+    <div class="detail-section">
+        <h2>攻击时序图</h2>
+        <div class="mermaid" id="review-mermaid"></div>
+    </div>
+    <div id="review-content"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+mermaid.initialize({startOnLoad:true, theme:'dark'});
+function runReview(alertId) {
+    fetch('/api/v1/pipeline/run', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({alert_id: alertId})
+    })
+    .then(r => r.json())
+    .then(data => {
+        document.getElementById('review-result').style.display = 'block';
+        let review = data.incident_review || {};
+        let html = '';
+        if (review.executive_summary) {
+            html += '<div class="detail-section"><h2>执行摘要</h2><p>' + review.executive_summary + '</p></div>';
+        }
+        if (review.affected_assets) {
+            html += '<div class="detail-section"><h2>受影响资产</h2>';
+            review.affected_assets.forEach(a => {
+                html += '<div class="asset-item exposure-' + a.exposure_level + '">' + a.hostname + ' (' + a.exposure_level + ') - 技术: ' + (a.techniques_exposed_to?.join(',') || 'N/A') + '</div>';
+            });
+            html += '</div>';
+        }
+        if (review.defense_gap_analysis) {
+            html += '<div class="detail-section"><h2>防御差距分析</h2>';
+            review.defense_gap_analysis.forEach(g => {
+                html += '<div class="gap-item priority-' + g.priority + '"><strong>' + g.technique_id + ' ' + g.technique_name + '</strong>: 当前检测=' + g.current_detection + ', 建议=' + g.recommended_rule + '</div>';
+            });
+            html += '</div>';
+        }
+        html += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+        document.getElementById('review-content').innerHTML = html;
+
+        if (review.mermaid_timeline) {
+            document.getElementById('review-mermaid').textContent = review.mermaid_timeline;
+            mermaid.run();
+        }
+    });
+}
+</script>
+{% endblock %}

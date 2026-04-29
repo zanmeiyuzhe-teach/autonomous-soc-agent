@@ -1,0 +1,228 @@
+{
+  "c2-server.evil-corp.xyz": {
+    "domain": "c2-server.evil-corp.xyz",
+    "dns_records": [
+      {
+        "query_type": "A",
+        "resolved_ip": "185.220.101.23",
+        "ttl": 300,
+        "first_seen": "2025-06-01T08:00:00Z",
+        "last_seen": "2026-04-29T20:30:00Z",
+        "query_count_24h": 48,
+        "query_sources": ["10.10.45.42"],
+        "classification": "malicious",
+        "tags": ["c2", "cobalt_strike_beacon", "apt", "tor_exit_node"],
+        "description": "Cobalt Strike Beacon C2服务器域名，解析至Tor出口节点IP 185.220.101.23。WS-DEV-042每60秒查询一次，为Beacon心跳通信模式。"
+      },
+      {
+        "query_type": "AAAA",
+        "resolved_ip": null,
+        "ttl": 300,
+        "first_seen": "2025-06-01T08:00:00Z",
+        "last_seen": "2026-04-29T20:30:00Z",
+        "query_count_24h": 2,
+        "query_sources": ["10.10.45.42"],
+        "classification": "malicious"
+      }
+    ],
+    "whois": {
+      "registrant": "Privacy Protected - Offshore",
+      "registrar": "Offshore Registrar LLC",
+      "creation_date": "2025-06-01",
+      "expiration_date": "2027-06-01",
+      "nameservers": ["ns1.offshore-dns.xyz", "ns2.offshore-dns.xyz"]
+    },
+    "ssl_history": [
+      {
+        "issuer": "Unknown - Self Signed",
+        "subject": "c2-server.evil-corp.xyz",
+        "valid_from": "2025-06-01",
+        "valid_to": "2027-06-01",
+        "fingerprint": "sha256:e5f6a7b8c9d0123456789012345678901234567890123456789012345678901",
+        "self_signed": true
+      }
+    ],
+    "passive_dns": {
+      "historical_ips": ["185.220.101.23", "185.220.101.24", "103.45.67.89"],
+      "associated_domains": ["data-drop.evil-corp.xyz", "malware-distro.evil-corp.xyz", "phish.evil-corp.xyz"]
+    }
+  },
+  "data-drop.evil-corp.xyz": {
+    "domain": "data-drop.evil-corp.xyz",
+    "dns_records": [
+      {
+        "query_type": "A",
+        "resolved_ip": "185.220.101.45",
+        "ttl": 600,
+        "first_seen": "2024-11-20T10:00:00Z",
+        "last_seen": "2026-04-29T20:15:00Z",
+        "query_count_24h": 15,
+        "query_sources": ["10.10.50.15"],
+        "classification": "malicious",
+        "tags": ["data_exfiltration", "gold_dragon", "apt", "staging_server"],
+        "description": "GoldDragon APT数据暂存服务器，FIN-SRV-015将窃取的财务数据外泄至此域名。解析IP与C2服务器同属evil-corp基础设施。"
+      }
+    ],
+    "whois": {
+      "registrant": "Privacy Protected - Offshore",
+      "registrar": "Offshore Registrar LLC",
+      "creation_date": "2024-11-20",
+      "expiration_date": "2026-11-20",
+      "nameservers": ["ns1.offshore-dns.xyz", "ns2.offshore-dns.xyz"]
+    },
+    "passive_dns": {
+      "historical_ips": ["185.220.101.45", "185.220.101.46"],
+      "associated_domains": ["c2-server.evil-corp.xyz"]
+    }
+  },
+  "malware-distro.evil-corp.xyz": {
+    "domain": "malware-distro.evil-corp.xyz",
+    "dns_records": [
+      {
+        "query_type": "A",
+        "resolved_ip": "185.220.101.50",
+        "ttl": 300,
+        "first_seen": "2025-03-15T12:00:00Z",
+        "last_seen": "2026-04-29T03:45:00Z",
+        "query_count_24h": 2,
+        "query_sources": ["10.10.45.42"],
+        "classification": "malicious",
+        "tags": ["malware_distribution", "apt", "payload_hosting"],
+        "description": "恶意软件分发服务器域名，被用于托管远控木马和APT载荷。WS-DEV-042曾尝试从此域名下载恶意文件，被代理拦截。"
+      }
+    ],
+    "passive_dns": {
+      "historical_ips": ["185.220.101.50"],
+      "associated_domains": ["c2-server.evil-corp.xyz", "data-drop.evil-corp.xyz"]
+    }
+  },
+  "phish.evil-corp.xyz": {
+    "domain": "phish.evil-corp.xyz",
+    "dns_records": [
+      {
+        "query_type": "A",
+        "resolved_ip": "185.220.101.55",
+        "ttl": 300,
+        "first_seen": "2026-01-10T09:00:00Z",
+        "last_seen": "2026-04-29T05:55:00Z",
+        "query_count_24h": 0,
+        "query_sources": [],
+        "classification": "malicious",
+        "tags": ["phishing", "apt", "credential_harvesting"],
+        "description": "钓鱼网站域名，用于托管鱼叉钓鱼登录页面，窃取用户凭据。关联GoldDragon APT组织的鱼叉钓鱼行动。"
+      }
+    ],
+    "passive_dns": {
+      "historical_ips": ["185.220.101.55"],
+      "associated_domains": ["c2-server.evil-corp.xyz"]
+    }
+  },
+  "npm-registry.company.cn": {
+    "domain": "npm-registry.company.cn",
+    "dns_records": [
+      {
+        "query_type": "A",
+        "resolved_ip": "10.10.1.8",
+        "ttl": 3600,
+        "first_seen": "2023-01-01T00:00:00Z",
+        "last_seen": "2026-04-29T20:30:00Z",
+        "query_count_24h": 120,
+        "query_sources": ["10.10.45.18", "10.10.45.19", "10.10.45.20"],
+        "classification": "clean",
+        "tags": ["internal", "npm_registry", "development", "legitimate"],
+        "description": "公司内部npm镜像注册中心，托管开发团队所需的npm包镜像，为正常开发基础设施。"
+      }
+    ],
+    "whois": {
+      "registrant": "Company CN IT Department",
+      "registrar": "Internal Registration",
+      "classification": "internal_corporate"
+    }
+  },
+  "build-server.dev.company.cn": {
+    "domain": "build-server.dev.company.cn",
+    "dns_records": [
+      {
+        "query_type": "A",
+        "resolved_ip": "10.10.45.100",
+        "ttl": 3600,
+        "first_seen": "2022-03-01T00:00:00Z",
+        "last_seen": "2026-04-29T20:30:00Z",
+        "query_count_24h": 45,
+        "query_sources": ["10.10.45.18", "10.10.45.19"],
+        "classification": "clean",
+        "tags": ["internal", "build_server", "development", "ci_cd", "legitimate"],
+        "description": "开发团队构建服务器，用于CI/CD流水线编译和打包，为正常开发基础设施。"
+      }
+    ],
+    "whois": {
+      "registrant": "Company CN Dev Team",
+      "registrar": "Internal Registration",
+      "classification": "internal_corporate"
+    }
+  },
+  "k8s-api.dev.company.cn": {
+    "domain": "k8s-api.dev.company.cn",
+    "dns_records": [
+      {
+        "query_type": "A",
+        "resolved_ip": "10.10.45.110",
+        "ttl": 3600,
+        "first_seen": "2024-06-01T00:00:00Z",
+        "last_seen": "2026-04-29T20:30:00Z",
+        "query_count_24h": 85,
+        "query_sources": ["10.10.45.18", "10.10.45.19", "10.10.45.20"],
+        "classification": "clean",
+        "tags": ["internal", "kubernetes", "development", "legitimate"],
+        "description": "开发团队Kubernetes API服务器域名，用于容器集群管理和部署，为正常开发基础设施。"
+      }
+    ],
+    "whois": {
+      "registrant": "Company CN Dev Team",
+      "registrar": "Internal Registration",
+      "classification": "internal_corporate"
+    }
+  },
+  "mail.company.cn": {
+    "domain": "mail.company.cn",
+    "dns_records": [
+      {
+        "query_type": "MX",
+        "resolved_ip": "10.10.1.8",
+        "ttl": 3600,
+        "first_seen": "2019-01-01T00:00:00Z",
+        "last_seen": "2026-04-29T20:30:00Z",
+        "query_count_24h": 5000,
+        "query_sources": ["10.10.0.0/16"],
+        "classification": "clean",
+        "tags": ["internal", "mail_server", "legitimate"],
+        "description": "公司内部邮件服务器MX记录，为正常企业邮件基础设施。"
+      }
+    ],
+    "whois": {
+      "registrant": "Company CN IT Department",
+      "classification": "internal_corporate"
+    }
+  },
+  "dc01.company.cn": {
+    "domain": "dc01.company.cn",
+    "dns_records": [
+      {
+        "query_type": "A",
+        "resolved_ip": "10.10.1.1",
+        "ttl": 3600,
+        "first_seen": "2019-01-01T00:00:00Z",
+        "last_seen": "2026-04-29T20:30:00Z",
+        "query_count_24h": 10000,
+        "query_sources": ["10.10.0.0/16"],
+        "classification": "clean",
+        "tags": ["internal", "domain_controller", "infrastructure"],
+        "description": "主域控制器DNS记录，为核心企业基础设施。"
+      }
+    ],
+    "whois": {
+      "registrant": "Company CN IT Department",
+      "classification": "internal_corporate"
+    }
+  }
+}

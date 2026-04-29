@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Demo演示 - SOC Agent{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Demo场景演示</h1>
+    <p class="page-desc">一键运行预设的安全运营场景，展示完整的多Agent流水线协作</p>
+</div>
+<div class="demo-grid">
+    {% if scenarios %}
+    {% for scenario_id, scenario in scenarios.items() %}
+    <div class="demo-card">
+        <div class="demo-card-header">
+            <h3>{{ scenario.name|default(scenario_id) }}</h3>
+            <span class="demo-type-badge {{ scenario.scenario_type|default('full_pipeline') }}">{{ scenario.scenario_type|default('完整流水线') }}</span>
+        </div>
+        <p class="demo-desc">{{ scenario.description|default('') }}</p>
+        <div class="demo-meta">
+            <span>触发告警: {{ scenario.trigger_alert_id|default('N/A') }}</span>
+        </div>
+        <button class="btn btn-primary btn-demo" onclick="runDemo('{{ scenario_id }}')">运行Demo</button>
+        <div id="demo-result-{{ scenario_id }}" class="demo-result" style="display:none"></div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="demo-card">
+        <p>暂无Demo场景数据。请确保模拟数据文件已加载。</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function runDemo(scenarioId) {
+    const resultDiv = document.getElementById('demo-result-' + scenarioId);
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = '<p>正在运行Demo...</p>';
+
+    fetch('/api/v1/pipeline/run-demo', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({scenario_id: scenarioId})
+    })
+    .then(r => r.json())
+    .then(data => {
+        let html = '<h4>执行结果</h4>';
+        html += '<p>状态: <strong>' + data.state + '</strong></p>';
+        html += '<p>流水线类型: ' + (data.pipeline_type || 'N/A') + '</p>';
+        html += '<p>执行时间: ' + (data.execution_time_ms || 0) + 'ms</p>';
+
+        if (data.triage_result) {
+            html += '<div class="result-section"><h5>告警分诊</h5>';
+            html += '<p>分类: <span class="severity-badge severity-' + (data.triage_result.priority || 'medium') + '">' + data.triage_result.classification + '</span>';
+            html += ' 置信度: ' + (data.triage_result.confidence_score || 0) + '</p>';
+            if (data.triage_result.cot_reasoning) {
+                html += '<div class="cot-panel">';
+                data.triage_result.cot_reasoning.forEach(step => {
+                    html += '<div class="cot-step">' + step + '</div>';
+                });
+                html += '</div>';
+            }
+            html += '</div>';
+        }
+
+        if (data.attack_narrative) {
+            html += '<div class="result-section"><h5>攻击链推理</h5>';
+            html += '<p>置信度: ' + (data.attack_narrative.overall_confidence || 0) + ' 严重性: ' + (data.attack_narrative.severity || 'N/A') + '</p>';
+            html += '<p>' + (data.attack_narrative.narrative_text || '').substring(0, 200) + '</p>';
+            html += '</div>';
+        }
+
+        html += '<details><summary>完整JSON结果</summary><pre>' + JSON.stringify(data, null, 2) + '</pre></details>';
+        resultDiv.innerHTML = html;
+    })
+    .catch(err => {
+        resultDiv.innerHTML = '<p class="error">执行失败: ' + err.message + '</p>';
+    });
+}
+</script>
+{% endblock %}

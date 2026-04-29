@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}ATT&CK矩阵 - SOC Agent{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>MITRE ATT&CK 矩阵热力图</h1>
+</div>
+<div class="mitre-grid-container">
+    {% if grid %}
+    <div class="mitre-grid">
+        {% for tactic_name, techniques in grid.items() %}
+        <div class="mitre-column">
+            <div class="mitre-tactic-header">{{ tactic_name }}</div>
+            {% for tech in techniques %}
+            <div class="mitre-cell technique-{{ tech.severity|default('medium') }}" title="{{ tech.id }} {{ tech.name }}: {{ tech.description[:80]|default('') }}">
+                <span class="tech-id">{{ tech.id }}</span>
+                <span class="tech-name">{{ tech.name }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>ATT&CK数据尚未加载。请确保数据文件存在。</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{
+  "scenario_1": {
+    "name": "Cobalt Strike Beacon横向移动",
+    "description": "攻击者通过鱼叉钓鱼邮件入侵开发人员工作站WS-DEV-042，利用PowerShell编码执行部署Cobalt Strike Beacon，通过进程注入规避检测，进行Mimikatz凭据窃取，SMB横向移动到财务服务器，注册表持久化。此场景测试完整流水线和自动响应触发(置信度>85%+Critical)。",
+    "trigger_alert_id": "ALR-20260429-001",
+    "scenario_type": "full_pipeline",
+    "expected_pipeline_result": {
+      "triage": "分类为real_attack_signal，置信度>0.9",
+      "enrichment": "发现Cobalt Strike Beacon进程特征、C2域名外连、已知APT组织关联",
+      "attack_chain": "映射到T1059.001→T1055→T1003.001→T1021.002→T1547.001完整攻击链",
+      "playbook": "动态生成隔离+阻断+提取+清除响应剧本",
+      "review": "Mermaid时序图+防御差距分析"
+    }
+  },
+  "scenario_2": {
+    "name": "GoldDragon APT鱼叉攻击",
+    "description": "APT组织GoldDragon对财务服务器FIN-SRV-015发起鱼叉攻击，通过宏执行+DLL侧载植入后门，进行凭据窃取和数据暂存，通过C2通道外传数据。此场景重点测试攻击链推理的后向推演能力。",
+    "trigger_alert_id": "ALR-20260429-008",
+    "scenario_type": "apt_detection",
+    "expected_pipeline_result": {
+      "triage": "分类为real_attack_signal，置信度>0.85",
+      "enrichment": "发现异常来源IP+暴力破解模式+DLL侧载特征",
+      "attack_chain": "映射到T1566.002→T1204.002→T1574.002→T1003→T1074→T1041，后向推演预测数据外传",
+      "playbook": "生成针对DLL侧载+数据暂存的响应剧本",
+      "review": "发现2起人工漏报的真实入侵事件"
+    }
+  },
+  "scenario_3": {
+    "name": "开发组PowerShell噪声误报",
+    "description": "开发组主机WS-DEV-018在24小时内触发47条PowerShell告警。该主机属于开发组Alpha，日常工作包含大量脚本测试。此场景测试告警分诊的CoT上下文推理能力——应正确分类为误报。",
+    "trigger_alert_id": "ALR-20260429-015",
+    "scenario_type": "false_positive",
+    "expected_pipeline_result": {
+      "triage": "分类为scanner_false_positive，置信度>0.9",
+      "enrichment": "不需要(误报路径)",
+      "attack_chain": "不需要(误报路径)",
+      "playbook": "不需要(误报路径)",
+      "review": "轻量事后审查，记录为噪声告警"
+    }
+  }
+}
