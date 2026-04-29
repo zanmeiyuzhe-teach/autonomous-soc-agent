@@ -7,7 +7,7 @@
 Instead, please report them via:
 
 - **GitHub Security Advisory**: Use the [Report a vulnerability](../../security/advisories/new) feature
-- **Email**: Send details to the repository maintainer privately
+- **Email**: Send details to the repository maintainer privately 208517551@qq.com
 
 You should receive a response within 48 hours. If you don't, please follow up to ensure your message was received.
 
