@@ -1,6 +1,6 @@
 """SQLAlchemy持久化模型"""
 from app.extensions import db
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 class AlertRecord(db.Model):
@@ -17,7 +17,7 @@ class AlertRecord(db.Model):
     raw_log = db.Column(db.Text)
     classification = db.Column(db.String(50))
     triage_confidence = db.Column(db.Float)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
 
 class PipelineRunRecord(db.Model):
@@ -31,7 +31,7 @@ class PipelineRunRecord(db.Model):
     requires_approval = db.Column(db.Boolean, default=True)
     execution_time_ms = db.Column(db.Integer)
     error_message = db.Column(db.Text)
-    started_at = db.Column(db.DateTime, default=datetime.utcnow)
+    started_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
     completed_at = db.Column(db.DateTime)
 
 
@@ -45,4 +45,4 @@ class AgentLogRecord(db.Model):
     llm_tokens_used = db.Column(db.Integer)
     status = db.Column(db.String(20))
     error_message = db.Column(db.Text)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))

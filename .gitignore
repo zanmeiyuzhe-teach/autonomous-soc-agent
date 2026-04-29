@@ -11,6 +11,8 @@ eggs/
 
 # Environment
 .env
+.env.local
+.env.production
 .venv/
 venv/
 env/
@@ -18,6 +20,7 @@ env/
 # Database
 *.db
 *.sqlite3
+instance/
 
 # IDE
 .vscode/
@@ -32,10 +35,18 @@ Thumbs.db
 # Logs
 *.log
 
-# Coverage
+# Testing
+.pytest_cache/
 htmlcov/
 .coverage
 .coverage.*
 
-# Distribution
+# Node
+node_modules/
+
+# Temp files
+*.bak
+*.tmp
 *.zip
+
+# Distribution

@@ -1,30 +1,21 @@
-# 核心框架
+# Core framework
 Flask==3.1.0
 Flask-CORS==5.0.1
 Flask-SQLAlchemy==3.1.1
 
-# 数据验证
+# Data validation
 pydantic==2.11.3
 
-# LLM提供商 (可选安装)
-# openai==1.76.0
-# anthropic==0.52.0
+# LLM providers (install separately: pip install openai anthropic)
+# Required for OpenAI/Local provider: pip install openai>=1.76.0
+# Required for Anthropic provider: pip install anthropic>=0.52.0
 
-# HTTP客户端
+# HTTP client
 requests>=2.33.1
 
-# JSON处理
-jsonschema==4.23.0
-
-# 日志
-structlog==24.5.0
-
-# 环境变量
+# Environment variables
 python-dotenv==1.1.0
 
-# 测试
+# Testing
 pytest==8.3.5
 pytest-flask==1.3.0
-
-# 工具
-colorama==0.4.6
